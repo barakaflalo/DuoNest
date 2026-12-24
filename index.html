@@ -208,6 +208,9 @@ body.watching .watch{display:flex}body.watching .ctl,body.watching #gRe{display:
 .anew{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 @media (orientation:landscape) and (max-height:350px){#home .menu{gap:5px}#home .mrow .mb{padding:4px 10px;font-size:15px}#home .mrow .mb small{font-size:11.5px;line-height:1.15}#home .mb.pri{padding:6px 14px}}
 @media (orientation:landscape) and (max-height:480px){.md:has(.stars) .btns{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:10px}.md:has(.stars) .stars{margin:0}.md:has(.stars) .btn{padding-left:8px;padding-right:8px}}
+.netwait{position:absolute;inset:0;place-items:center;background:rgba(8,6,20,.62);color:#fff;text-align:center;z-index:8}.netwait>div{background:#17132c;border:2px solid var(--acc);border-radius:18px;padding:16px 24px;max-width:80%}.netwait p{margin:0 0 6px;font-size:19px;font-weight:700;color:#fff}
+.netwait .btn{display:block;margin:4px auto 0}
+@media (orientation:portrait) and (max-height:760px){#hDuo{width:min(15vh,40vw)}}@media (orientation:portrait) and (max-height:660px){#hDuo{width:min(11.5vh,30vw)}#home .menu{gap:6px}#home .mrow{gap:7px}}
 </style>
 </head>
 <body>
@@ -234,7 +237,7 @@ body.watching .watch{display:flex}body.watching .ctl,body.watching #gRe{display:
 <section class="screen" id="game">
   <div id="stage"><canvas id="cv"></canvas>
     <div class="ghud"><div class="gl"><button class="ib" id="gPause" aria-label="pause">⏸</button><button class="ib" id="gRe" aria-label="restart">↻</button></div><div class="gr"><span id="gTime">0:00</span><span id="gGems"></span></div></div>
-    <div class="toast" id="toast"></div><div class="hint" id="hint"></div><div class="netwait" id="netWait"><div><p data-t="on_lost"></p><button class="btn sm" id="nwQuit" data-t="on_back_room"></button></div></div><div class="watch" id="watch"><span data-t="watching"></span><button class="btn sm pri" id="wStop" data-t="watch_stop"></button></div>
+    <div class="toast" id="toast"></div><div class="hint" id="hint"></div><div class="netwait" id="netWait"><div><p data-t="on_lost"></p><small id="nwInfo" dir="ltr" style="opacity:.7;display:block;margin-bottom:8px"></small><button class="btn sm" id="nwQuit" data-t="on_back_room"></button></div></div><div class="watch" id="watch"><span data-t="watching"></span><button class="btn sm pri" id="wStop" data-t="watch_stop"></button></div>
     <div class="ctl" id="cL"></div><div class="ctl" id="cR"></div>
   </div>
 </section>
@@ -1368,7 +1371,7 @@ const NestRelay = (() => {
   return { create };
 })();
 /* =====================================================================
-   NestLink 1.5 — AppNest online multiplayer module (WebRTC via PeerJS)
+   NestLink 1.6 — AppNest online multiplayer module (WebRTC via PeerJS)
    One file, drop into any AppNest game. No server of our own:
    - a public PeerJS server only introduces the phones; game data, voice
      and voice messages then travel directly phone-to-phone.
@@ -1384,6 +1387,8 @@ const NestRelay = (() => {
         After a reconnect, if the other side already got more messages than we
         remember sending (we restored an older saved session), numbering continues
         after theirs instead of being silently ignored.
+   1.6: a failed voice call or a late 'peer-unavailable' no longer marks an open room as lost;
+        no PeerJS calls to friends who are on the relay.
    1.5: over a relay the greeting is repeated until answered (one lost message used to leave
         both sides waiting for ever).
    1.4: opt.relay — when the phones cannot reach each other directly within a few seconds,
@@ -1449,7 +1454,7 @@ const NestLink = (() => {
           if (++L.idFails > 8 && S.roster.length < 2) { L.idFails = 0; S.code = genCode(); persist(); ev('onCode', S.code); }
           return;                                         // beat() starts again with the same code
         }
-        if (t === 'peer-unavailable') { L.wanted = 0; L.problem = 'nf'; setStatus('notfound', 'nf'); scheduleRetry(); return; }
+        if (t === 'peer-unavailable') { if (isHost() || isOpen()) return; L.wanted = 0; L.problem = 'nf'; setStatus('notfound', 'nf'); scheduleRetry(); return; }
         if (/network|server-error|socket/.test(t || '')) { if (++L.fails > 3) L.problem = 'net'; if (!isOpen()) setStatus('connecting', 'net'); }
       });
       return true;
@@ -1612,7 +1617,7 @@ const NestLink = (() => {
     function callEveryone() {                             // each phone with a mic sends its own one-way audio call to every other phone
       if (!L.mic || !L.peer || !S) return;
       for (const p of S.roster) {
-        if (p.seat === S.seat || !p.online || !p.pid) continue;
+        if (p.seat === S.seat || !p.online || !p.pid || /^relay-/.test(p.pid) || (L.conns[p.seat] || {}).relay) continue;
         const c = L.calls[p.seat]; if (c && !c._dead) continue;
         try { const call = L.peer.call(p.pid, L.mic, { metadata: { seat: S.seat } }); L.calls[p.seat] = call; call.on('close', () => { call._dead = true; }); call.on('error', () => { call._dead = true; }); } catch (e) {}
       }
@@ -1699,7 +1704,7 @@ const NestLink = (() => {
 
     return {
       host, join, resume, close, send, sendTo, fast, emoji, isOpen, talk, setOpenMic, recStart, recStop,
-      get status() { return L.status; }, get error() { return L.lastErr; }, get problem() { return L.problem; }, get relayed() { return relayed(); }, get session() { return S; },
+      get status() { return L.status; }, get error() { return L.lastErr; }, get problem() { return L.problem; }, get relayed() { return relayed(); }, isLive: () => isOpen(), get session() { return S; },
       get seat() { return S ? S.seat : null; }, get roster() { return S ? S.roster : []; },
       get micReady() { return !!L.mic; }, get talking() { return L.talking; }, get openMic() { return L.openMic; }, get recording() { return !!L.rec; },
       inviteURL: () => location.origin + location.pathname + '?join=' + (S ? S.code : ''),
@@ -1712,7 +1717,7 @@ const NestLink = (() => {
 <script>/* DuoNest renderer — everything is drawn in code. A picture named in ARTLIST replaces the drawing of the same name. */
 (function (root) {
 'use strict';
-var E = root.DUE, W = E.W, H = E.H, TAU = Math.PI * 2, ART = [], pics = {}, loaded = 0;
+var E = root.DUE, W = E.W, H = E.H, TAU = Math.PI * 2, ART = ["boss-idle", "boss-raise", "boss-slam", "boss-stun", "crate", "door-fire-closed", "door-fire-open", "door-ice-closed", "door-ice-open", "duo", "flake-cast", "flake-idle", "flake-jump", "flake-run1", "flake-run2", "flake-win", "gem-fire", "gem-ice", "guard", "ice", "torch", "world1-back", "world1-stone", "world2-back", "world2-stone", "world3-back", "world3-stone", "world4-back", "world4-stone", "world5-back", "world5-stone", "zik-cast", "zik-idle", "zik-jump", "zik-run1", "zik-run2", "zik-win"], pics = {}, loaded = 0;
 ART.forEach(function (n) { var im = new Image(); im.onload = function () { pics[n] = im; loaded++; if (root.DUR.onArt) { clearTimeout(ART.w); ART.w = setTimeout(root.DUR.onArt, 60); } }; im.src = 'art/' + n + '.webp'; });
 function pic(g, n, s, cy) { var im = pics[n]; if (!im) return false; var k = s / Math.max(im.width, im.height); g.drawImage(im, -im.width * k / 2, (cy || 0) - im.height * k / 2, im.width * k, im.height * k); return true; }
 /* a picture that stands on the floor: y0 is where its feet line is, in 512ths above its bottom edge */
@@ -1779,7 +1784,7 @@ function hero(g, c, o) {
 
 /* ── things ── */
 function gem(g, c, t) {
-  if (pic(g, c ? 'gem-ice' : 'gem-fire', .7)) return; var A = c ? ['#e3f8ff', '#5cc8ff', '#1d79d6', '#0b3d7a'] : ['#ffe9d6', '#ff7a4a', '#dc2a1c', '#6d0d0d']; g.lineJoin = 'round';
+  if (pic(g, c ? 'gem-ice' : 'gem-fire', c ? .74 : .84)) return; var A = c ? ['#e3f8ff', '#5cc8ff', '#1d79d6', '#0b3d7a'] : ['#ffe9d6', '#ff7a4a', '#dc2a1c', '#6d0d0d']; g.lineJoin = 'round';
   if (c) { g.fillStyle = A[1]; g.beginPath(); for (var i = 0; i < 6; i++) { var a = i * TAU / 6 - Math.PI / 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * .24, Math.sin(a) * .28); } g.closePath(); g.fill(); g.fillStyle = A[2]; g.beginPath(); g.moveTo(0, 0); g.lineTo(.21, .14); g.lineTo(0, .28); g.lineTo(-.21, .14); g.closePath(); g.fill(); g.fillStyle = A[0]; g.beginPath(); g.moveTo(0, 0); g.lineTo(-.21, -.14); g.lineTo(0, -.28); g.closePath(); g.fill(); }
   else { g.fillStyle = A[1]; g.beginPath(); g.moveTo(0, -.3); g.quadraticCurveTo(.26, .0, .2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.quadraticCurveTo(-.26, 0, 0, -.3); g.fill(); g.fillStyle = A[2]; g.beginPath(); g.moveTo(.0, -.05); g.lineTo(.2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.closePath(); g.fill(); g.fillStyle = A[0]; g.beginPath(); g.moveTo(0, -.05); g.lineTo(-.17, .06); g.quadraticCurveTo(-.12, -.12, 0, -.26); g.closePath(); g.fill(); }
   g.strokeStyle = A[3]; g.lineWidth = .035; g.beginPath(); if (c) { for (i = 0; i < 6; i++) { a = i * TAU / 6 - Math.PI / 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * .24, Math.sin(a) * .28); } } else { g.moveTo(0, -.3); g.quadraticCurveTo(.26, .0, .2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.quadraticCurveTo(-.26, 0, 0, -.3); } g.closePath(); g.stroke();
@@ -1804,7 +1809,7 @@ function paint(V, S, T) {
   var c = document.createElement('canvas'), g, x, y, P = V.pal, n = S.n || 1; c.width = Math.ceil(W * T); c.height = Math.ceil(H * T); g = c.getContext('2d'); g.scale(T, T);
   var wn = 'world' + (Math.floor((n - 1) / 10) + 1), bk = pics[wn + '-back'], STONE = pics[wn + '-stone']; brick.im = STONE; g.imageSmoothingQuality = 'high';
   g.fillStyle = lg(g, 0, H, P.back, P.back2); g.fillRect(0, 0, W, H);
-  if (bk) { g.drawImage(bk, 0, 0, W, H); g.fillStyle = 'rgba(8,6,18,.18)'; g.fillRect(0, 0, W, H); } else {
+  if (bk) { g.drawImage(bk, 0, 0, W, H); } else {
   for (y = 0; y < H * 2; y++) for (x = -1; x < W; x++) { var ox = x + (y % 2 ? .5 : 0), q = rnd(x + n * 9, y); g.fillStyle = q > .82 ? 'rgba(255,255,255,.035)' : q < .15 ? 'rgba(0,0,0,.14)' : 'rgba(0,0,0,0)'; g.fillRect(ox + .03, y * .5 + .03, .94, .44); g.strokeStyle = P.line; g.lineWidth = .03; g.strokeRect(ox, y * .5, 1, .5); }
   // big clockwork behind the wall
   [[4 + n % 5 * 3.6, 3.2, 1.7], [18 - n % 4 * 3, 7.4, 1.5], [7 + n % 3 * 5, 11, 1.3]].forEach(function (k, i) { g.save(); g.translate(k[0], k[1]); g.globalAlpha = .16; g.strokeStyle = P.trim; g.lineWidth = .22; el(g, 0, 0, k[2] * .72, k[2] * .72); g.stroke(); g.fillStyle = P.trim; for (var a = 0; a < 10; a++) { g.save(); g.rotate(a * TAU / 10 + i); g.fillRect(-.16, -k[2], .32, .34); if (a % 2) g.fillRect(-.06, -k[2] * .7, .12, k[2] * .6); g.restore(); } el(g, 0, 0, .3, .3); g.fill(); g.restore(); });
@@ -1897,7 +1902,7 @@ function giant(g, V, S, t, dt) {
 /* ── one frame ── */
 function draw(cv, V, S, t, dt, o) {
   o = o || {}; var r = cv.getBoundingClientRect(), z = Math.min(V.maxD, window.devicePixelRatio || 1), w = Math.round(r.width), h = Math.round(r.height), g = cv.getContext('2d'), i, q, a; if (!w || !h) return; if (cv.width !== Math.round(w * z) || cv.height !== Math.round(h * z)) { cv.width = Math.round(w * z); cv.height = Math.round(h * z); }
-  var b = V.box || { x: 0, y: 0, w: w, h: h }, T = Math.min(b.w / (W - 1), b.h / (H - 1)), Tz = Math.max(4, Math.round(T * z * 100) / 100), ox = (b.x + b.w / 2) * z - W * Tz / 2, oy = (b.y + b.h / 2) * z - H * Tz / 2; V.pal = PAL[S.n > 40 ? 5 : S.n > 30 ? 4 : S.n > 20 ? 3 : S.n > 10 ? 2 : S.n > 5 ? 1 : 0];
+  var b = V.box || { x: 0, y: 0, w: w, h: h }, T = Math.min(b.w / (W - 1), b.h / (H - 1)), Tz = Math.max(4, Math.round(T * z * 100) / 100), ox = (b.x + b.w / 2) * z - W * Tz / 2, oy = (b.y + b.h / 2) * z - H * Tz / 2; V.pal = PAL[S.n > 40 ? 5 : S.n > 30 ? 4 : S.n > 20 ? 3 : S.n > 10 ? 2 : S.n > 5 && !pics['world1-stone'] ? 1 : 0];
   if (V.bgS !== S || V.bgT !== Tz || V.bgL !== loaded) { V.bgL = loaded; V.bg = paint(V, S, Tz); V.bgS = S; V.bgT = Tz; V.cur = []; for (var cx = 0; cx < W; cx++) for (var cy = 0; cy < H; cy++) { var ck = S.map[cy][cx], pc = V.cur[V.cur.length - 1]; if (ck !== 'z' && ck !== 'f') continue; if (pc && pc.x === cx && pc.k === ck && pc.y + pc.h === cy) pc.h++; else V.cur.push({ x: cx, y: cy, h: 1, k: ck }); } }
   V.T = T; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = V.pal.back2; g.fillRect(0, 0, cv.width, cv.height);
   if (V.shake > 0 && !V.calm) { V.shake -= dt; ox += (Math.random() - .5) * V.shake * Tz * .7; oy += (Math.random() - .5) * V.shake * Tz * .7; } else V.shake = 0;
@@ -1905,7 +1910,7 @@ function draw(cv, V, S, t, dt, o) {
   // doors
   for (i = 0; i < 2; i++) { q = S.doors[i]; V.dr[i] += ((q.on ? 1 : 0) - V.dr[i]) * Math.min(1, dt * 9); g.save(); g.translate(q.x, q.y); door(g, i, V.dr[i], t); g.restore(); if (V.dr[i] > .05) glow(g, q.x, q.y - .8, 2, i ? '#4cc3ff' : '#ff8a2a', V.dr[i] * .5); }
   // torches
-  S.tor.forEach(function (q) { var c = linkOf(S, q.id); g.save(); g.translate(q.x + .5, q.y + 1); if (stand(g, 'torch', 1.12)) { g.fillStyle = c[0]; el(g, 0, -.3, .07, .07); g.fill(); if (q.on) flame(g, 0, -.72, .36, t, q.x); } else { g.fillStyle = '#2a1c10'; g.fillRect(-.07, -.55, .14, .55); g.fillStyle = '#7a5428'; g.fillRect(-.04, -.55, .06, .55); g.fillStyle = c[1]; rr(g, -.26, -.72, .52, .2, .07); g.fill(); g.fillStyle = c[0]; rr(g, -.22, -.7, .44, .08, .03); g.fill(); g.fillStyle = '#2a1c10'; rr(g, -.24, -.07, .48, .08, .03); g.fill(); if (q.on) flame(g, 0, -.72, .36, t, q.x); else { g.fillStyle = '#5b5470'; el(g, 0, -.74, .13, .05); g.fill(); } } g.restore(); if (q.on) glow(g, q.x + .5, q.y, 2.6 + Math.sin(t * 9) * .1, '#ff9a3a', .5); });
+  S.tor.forEach(function (q) { var c = linkOf(S, q.id); g.save(); g.translate(q.x + .5, q.y + 1); if (stand(g, 'torch', 1.5)) { g.fillStyle = '#15112a'; el(g, 0, -.52, .13, .13); g.fill(); g.fillStyle = c[0]; el(g, 0, -.52, .09, .09); g.fill(); if (q.on) flame(g, 0, -.94, .4, t, q.x); } else { g.fillStyle = '#2a1c10'; g.fillRect(-.07, -.55, .14, .55); g.fillStyle = '#7a5428'; g.fillRect(-.04, -.55, .06, .55); g.fillStyle = c[1]; rr(g, -.26, -.72, .52, .2, .07); g.fill(); g.fillStyle = c[0]; rr(g, -.22, -.7, .44, .08, .03); g.fill(); g.fillStyle = '#2a1c10'; rr(g, -.24, -.07, .48, .08, .03); g.fill(); if (q.on) flame(g, 0, -.72, .36, t, q.x); else { g.fillStyle = '#5b5470'; el(g, 0, -.74, .13, .05); g.fill(); } } g.restore(); if (q.on) glow(g, q.x + .5, q.y, 2.6 + Math.sin(t * 9) * .1, '#ff9a3a', .5); });
   // gates (hidden parts slide behind the bricks)
   var solids = null; S.gates.forEach(function (q) { var c = LINK[q.c], v = q.re; if (v && q.ch < .05) { g.fillStyle = c[0]; g.fillRect(q.cx + .2, q.cy, .6, .07); return; } g.save(); if (!v) { g.beginPath(); for (var yy = Math.floor(q.cy); yy < q.cy + q.h; yy++) for (var xx = Math.floor(q.cx + .001); xx < q.cx + q.w - .001; xx++) g.rect(xx - .06, yy, 1.12, 1.01); g.clip(); }
     if (!pic2(g, v ? 'gate' : 'lift', q)) { g.fillStyle = '#15112a'; if (v) { g.beginPath(); g.rect(q.cx, q.cy, 1, q.ch); g.clip(); g.translate(0, q.ch - q.h); g.fillRect(q.cx + .14, q.cy, .72, q.h); g.fillStyle = lg(g, q.cy, q.cy + q.h, '#8d86b8', '#565079'); g.fillRect(q.cx + .2, q.cy, .6, q.h - .07); g.fillStyle = c[1]; g.fillRect(q.cx + .42, q.cy, .16, q.h - .07); g.fillStyle = c[0]; g.fillRect(q.cx + .45, q.cy, .07, q.h - .07); for (var k = 0; k < q.h; k++) { g.fillStyle = '#3c3760'; g.fillRect(q.cx + .16, q.cy + k + .42, .68, .16); g.fillStyle = c[0]; el(g, q.cx + .28, q.cy + k + .5, .045, .045); g.fill(); el(g, q.cx + .72, q.cy + k + .5, .045, .045); g.fill(); } }
@@ -1947,7 +1952,7 @@ function draw(cv, V, S, t, dt, o) {
   S.jets.forEach(function (q) { var c = q.by ? linkOf2(S, q) : ['#ffd98a', '#8a6a2a']; g.fillStyle = '#15112a'; rr(g, q.x + .1, q.y - .13, .8, .16, .05); g.fill(); g.fillStyle = q.by ? c[0] : '#cfc8e6'; for (var a = 0; a < 3; a++) g.fillRect(q.x + .22 + a * .22, q.y - .1, .12, .07);
     if (q.k > 0 && !q.on) { g.globalAlpha = q.k * .7; g.fillStyle = '#fff'; for (a = 0; a < 3; a++) { el(g, q.x + .5 + Math.sin(t * 20 + a * 2) * .13, q.y - .2 - a * .16 * q.k, .08 * q.k + .03, .08 * q.k + .03); g.fill(); } g.globalAlpha = 1; }
     if (q.on) { g.save(); g.globalAlpha = .34; g.fillStyle = lg(g, q.y - q.h, q.y, 'rgba(255,255,255,.25)', '#fff'); g.beginPath(); g.moveTo(q.x + .3, q.y - .1); g.lineTo(q.x + .08, q.y - q.h); g.lineTo(q.x + .92, q.y - q.h); g.lineTo(q.x + .7, q.y - .1); g.closePath(); g.fill(); for (a = 0; a < 9; a++) { var u = (t * 1.9 + a / 9) % 1; g.globalAlpha = (1 - u) * .75; g.fillStyle = a % 3 ? '#fff' : '#ffe2c4'; el(g, q.x + .5 + Math.sin(a * 2.4 + t * 9) * .1 * (1 + u * 2), q.y - .1 - u * (q.h - .15), .12 + u * .16, .12 + u * .16); g.fill(); } g.restore(); glow(g, q.x + .5, q.y - q.h / 2, 1.1, '#ffffff', .16); } });
-  S.guards.forEach(function (q) { var y = q.y - .52 + Math.sin(t * 4) * .04; glow(g, q.x, y, 1.2, '#ff3b6b', .3); g.save(); g.translate(q.x, y); g.save(); g.scale(q.d < 0 ? -1 : 1, 1); var gp = pic(g, 'guard', 1.12); g.restore(); if (!gp) { g.fillStyle = '#15112a'; for (var a = 0; a < 8; a++) { g.save(); g.rotate(a * TAU / 8 + t * 1.6 * q.d); g.beginPath(); g.moveTo(-.13, -.33); g.lineTo(0, -.55); g.lineTo(.13, -.33); g.closePath(); g.fill(); g.restore(); } el(g, 0, 0, .41, .41); g.fill(); g.fillStyle = lg(g, -.36, .36, '#a59cc9', '#4b4468'); el(g, 0, 0, .36, .36); g.fill(); g.fillStyle = '#fff'; el(g, q.d * .06, 0, .24, .2); g.fill(); g.fillStyle = '#e0204f'; el(g, q.d * .13, 0, .125, .14); g.fill(); g.fillStyle = '#20030b'; el(g, q.d * .15, 0, .055, .08); g.fill(); g.strokeStyle = '#15112a'; g.lineWidth = .09; g.beginPath(); g.moveTo(-.27, -.24); g.lineTo(.27, -.24 + q.d * .06); g.stroke(); } g.restore(); });
+  S.guards.forEach(function (q) { var y = q.y - .52 + Math.sin(t * 4) * .04; glow(g, q.x, y, 1.2, '#ff3b6b', .3); g.save(); g.translate(q.x, y); g.save(); g.scale(q.d < 0 ? -1 : 1, 1); var gp = pic(g, 'guard', 1.34); g.restore(); if (!gp) { g.fillStyle = '#15112a'; for (var a = 0; a < 8; a++) { g.save(); g.rotate(a * TAU / 8 + t * 1.6 * q.d); g.beginPath(); g.moveTo(-.13, -.33); g.lineTo(0, -.55); g.lineTo(.13, -.33); g.closePath(); g.fill(); g.restore(); } el(g, 0, 0, .41, .41); g.fill(); g.fillStyle = lg(g, -.36, .36, '#a59cc9', '#4b4468'); el(g, 0, 0, .36, .36); g.fill(); g.fillStyle = '#fff'; el(g, q.d * .06, 0, .24, .2); g.fill(); g.fillStyle = '#e0204f'; el(g, q.d * .13, 0, .125, .14); g.fill(); g.fillStyle = '#20030b'; el(g, q.d * .15, 0, .055, .08); g.fill(); g.strokeStyle = '#15112a'; g.lineWidth = .09; g.beginPath(); g.moveTo(-.27, -.24); g.lineTo(.27, -.24 + q.d * .06); g.stroke(); } g.restore(); });
   for (i = 0; i < V.cur.length; i++) { q = V.cur[i]; var fz = q.k === 'z'; a = fz ? ['#ff8a2a', '#ffd257'] : ['#4cc3ff', '#e8fbff']; g.save(); g.globalAlpha = .3; g.fillStyle = a[0]; g.fillRect(q.x + .14, q.y, .72, q.h); g.globalAlpha = .85; g.lineWidth = .07; for (var b2 = 0; b2 < 4; b2++) { g.strokeStyle = a[b2 % 2]; g.beginPath(); for (var yy = 0; yy <= q.h; yy += .25) g[yy ? 'lineTo' : 'moveTo'](q.x + .23 + b2 * .18 + Math.sin(yy * 3 + t * (fz ? 5 : 2.5) + b2) * .06, q.y + yy); g.stroke(); } g.globalAlpha = 1; g.fillStyle = '#15112a'; g.fillRect(q.x + .05, q.y, .9, .14); g.fillRect(q.x + .05, q.y + q.h - .1, .9, .1); g.restore(); glow(g, q.x + .5, q.y + q.h / 2, 1.7, a[0], .28); }
   if (o.dark) { // night: only the heroes, gems, fire and the doors give light
     var N = V.night || (V.night = document.createElement('canvas')), nz = 18, c2 = N.getContext('2d'); N.width = W * nz; N.height = H * nz; c2.fillStyle = 'rgba(4,3,12,.95)'; c2.fillRect(0, 0, N.width, N.height); c2.globalCompositeOperation = 'destination-out';
@@ -1971,7 +1976,7 @@ root.DUR = { has: function (n) { return !!pics[n]; }, make: make, draw: draw, on
 <script>/* DuoNest app shell (AppNest standard shell) */
 (function () {
 'use strict';
-var APP_VERSION = '0.8.0', E = window.DUE, R = window.DUR, KEY = 'duo_data';
+var APP_VERSION = '0.9.0', E = window.DUE, R = window.DUR, KEY = 'duo_data';
 var $ = function (id) { return document.getElementById(id); };
 
 /* ───── storage shim ───── */
@@ -2154,19 +2159,6 @@ function player(n) { // "a12b5P": letter = who + direction + jump, number = step
 var demo = (function () {
   var S, P, V = R.make(), raf = 0, last = 0, acc = 0, n = 0, wait = 0, order = [50, 36, 43, 49, 34, 21, 24, 23, 15, 28, 30, 5, 20, 7, 11, 10, 18, 4, 14, 9, 13, 17, 16, 8, 19, 12, 3, 2, 6, 1];
   function fresh() { var k = order[n++ % order.length]; if (!E.create || !window.DUO_LEVELS[k - 1]) k = 1; S = E.create(k); P = player(k); wait = 1.6; }
-  /* ── online: our input goes into the shared world, corrections are smoothed ── */
-  function netStep(dt) {
-    var r = net.r, him = 1 - act, p = S.pl[him], o = V.off[him], w = r.done(), mv = r.moved(), I = ins[act], v, open_ = Net.status === 'open', k = 0, stuck = false;
-    if (mv && !mv[2] && !p.dead && Math.abs(mv[0] - p.x) + Math.abs(mv[1] - p.y) < 4) { o.x += mv[0] - p.x; o.y += mv[1] - p.y; } var dc = Math.exp(-dt * 11); o.x *= dc; o.y *= dc;
-    acc += dt; if (r.late < -12) acc += dt * 2; // we were away: catch up
-    while (acc >= E.DT && k++ < 12) { acc -= E.DT; var ah = r.ahead(); if (ah > 1.5 && Math.random() < Math.min(.5, ah * .06)) continue; v = (I.d + 1) | (I.j ? 4 : 0) | (net.pw ? 8 : 0); if (r.tick(v)) net.pw = 0; else { stuck = true; acc = 0; break; } }
-    if (acc > .2) acc = 0; net.wait = stuck || !open_ ? net.wait + dt : 0; $('netWait').classList.toggle('on', net.wait > 1.2 && !S.over);
-    v = (I.d + 1) | (I.j ? 4 : 0) | (net.pw ? 8 : 0); net.send -= dt; net.gap = (net.gap || 0) + dt; if (open_ && (net.send <= 0 || v !== net.last && net.gap > .02)) { var m = r.msg(); m.k = 'i'; m.e = net.ep; if (Net.fast(m)) { net.send = Net.link && Net.link.relayed ? .085 : .05; net.last = v; net.gap = 0; } }
-    r.events().forEach(function (e) { var key = e.k + (e.p == null ? '' : e.p) + (/^(jump|land|power|die|back)$/.test(e.k) ? '' : ':' + Math.round(e.x || 0)), was = net.seen[key]; if (was != null && Math.abs(e.f - was) < 20) return; net.seen[key] = e.f; S.ev.push(e); }); // a replayed moment is heard once
-    if (r.apart()) { if (Net.isHost()) { Net.back(); return; } Net.send({ k: 'sync' }); }
-    if (w && !ended) { ended = 1; if (w === 'over') setTimeout(finish, 900); else if (Net.isHost()) { var ls = S; setTimeout(function () { if (S === ls && net) Net.begin(n); }, 900); } }
-  }
-  function point(x, y, his) { if (!V) return; V.pts = (V.pts || []).concat({ x: x, y: y, l: 1, c: (his ? 1 - act : act) ? '#7fd8ff' : '#ffb347' }); buzz(his ? 880 : 660, .12, .08, his ? 1320 : 880, 0, 'sine'); if (his) vib(25); }
   function loop(ts) { raf = requestAnimationFrame(loop); var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; if (modals.length) return; acc += dt; while (acc > E.DT) { acc -= E.DT; if (S.over || !P.step(S)) wait -= E.DT; } R.onEvents(V, S, S.ev); S.ev.length = 0; if (wait <= 0) fresh(); var w = innerWidth, h = innerHeight, por = h > w, lh = w * 13 / 23; V.box = por ? { x: 0, y: Math.max(56, h * .24 - lh / 2), w: w, h: lh } : { x: 0, y: 0, w: w, h: h }; V.calm = true; R.draw($('homeCv'), V, S, ts / 1000, dt, {}); }
   return { start: function () { if (raf) return; if (!S) fresh(); last = performance.now(); raf = requestAnimationFrame(loop); music.play('menu'); }, stop: function () { cancelAnimationFrame(raf); raf = 0; } };
 })();
@@ -2220,12 +2212,12 @@ var G = (function () {
   }
   /* ── online: our input goes into the shared world, corrections are smoothed ── */
   function netStep(dt) {
-    var r = net.r, him = 1 - act, p = S.pl[him], o = V.off[him], w = r.done(), mv = r.moved(), I = ins[act], v, open_ = Net.status === 'open', k = 0, stuck = false;
+    var r = net.r, him = 1 - act, p = S.pl[him], o = V.off[him], w = r.done(), mv = r.moved(), I = ins[act], v, open_ = Net.alive(), k = 0, stuck = false;
     if (mv && !mv[2] && !p.dead && Math.abs(mv[0] - p.x) + Math.abs(mv[1] - p.y) < 4) { o.x += mv[0] - p.x; o.y += mv[1] - p.y; } var dc = Math.exp(-dt * 11); o.x *= dc; o.y *= dc;
     acc += dt; if (r.late < -12) acc += dt * 2; // we were away: catch up
     while (acc >= E.DT && k++ < 12) { acc -= E.DT; var ah = r.ahead(); if (ah > 1.5 && Math.random() < Math.min(.5, ah * .06)) continue; v = (I.d + 1) | (I.j ? 4 : 0) | (net.pw ? 8 : 0); if (r.tick(v)) net.pw = 0; else { stuck = true; acc = 0; break; } }
-    if (acc > .2) acc = 0; net.wait = stuck || !open_ ? net.wait + dt : 0; $('netWait').classList.toggle('on', net.wait > 1.2 && !S.over);
-    v = (I.d + 1) | (I.j ? 4 : 0) | (net.pw ? 8 : 0); net.send -= dt; net.gap = (net.gap || 0) + dt; if (open_ && (net.send <= 0 || v !== net.last && net.gap > .02)) { var m = r.msg(); m.k = 'i'; m.e = net.ep; if (Net.fast(m)) { net.send = Net.link && Net.link.relayed ? .085 : .05; net.last = v; net.gap = 0; } }
+    if (acc > .2) acc = 0; if (stuck) net.stuck = true; else if (r.f !== net.f0) net.stuck = false; net.f0 = r.f; net.wait = net.stuck || !open_ ? net.wait + dt : 0; net.lag = r.late; var nwOn = net.wait > 1.2 && !S.over; $('netWait').classList.toggle('on', nwOn); if (nwOn) $('nwInfo').textContent = Net.info();
+    v = (I.d + 1) | (I.j ? 4 : 0) | (net.pw ? 8 : 0); net.send -= dt; net.gap = (net.gap || 0) + dt; if (open_ && (net.send <= 0 || v !== net.last && net.gap > .02)) { var m = r.msg(); m.k = 'i'; m.e = net.ep; if (Net.fast(m) || net.gap > .6 && Net.send({ k: 'i2', m: m }) !== false) { net.send = Net.link && Net.link.relayed ? .085 : .05; net.last = v; net.gap = 0; } }
     r.events().forEach(function (e) { var key = e.k + (e.p == null ? '' : e.p) + (/^(jump|land|power|die|back)$/.test(e.k) ? '' : ':' + Math.round(e.x || 0)), was = net.seen[key]; if (was != null && Math.abs(e.f - was) < 20) return; net.seen[key] = e.f; S.ev.push(e); }); // a replayed moment is heard once
     if (r.apart()) { if (Net.isHost()) { Net.back(); return; } Net.send({ k: 'sync' }); }
     if (w && !ended) { ended = 1; if (w === 'over') setTimeout(finish, 900); else if (Net.isHost()) { var ls = S; setTimeout(function () { if (S === ls && net) Net.begin(n); }, 900); } }
@@ -2264,7 +2256,7 @@ var G = (function () {
     q('#pMu').onclick = function () { D.set.music = !D.set.music; save(); if (D.set.music) music.resume(); else music.stop(); this.textContent = (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music'); };
   }
   function netMenu() { // the world does not stop for one player
-    clearIn(); var m = modal('<h3>🌐 ' + esc(Net.mateName()) + '</h3><p class="mut" style="margin:0">' + T('level', { n: n }) + ' · ' + T('l' + n) + '</p><p style="margin:8px 0 0;line-height:1.45">' + esc(T('h' + n)) + '</p><p class="mut" style="margin:6px 0 0">' + T('on_live') + '</p><div class="btns"><button class="btn pri" id="pGo">▶ ' + T('resume') + '</button><button class="btn" id="pRe">↻ ' + T('restart') + '</button><button class="btn" id="pMi">' + (Net.link && Net.link.openMic ? '🔴 ' : '🔓 ') + T('v_open') + '</button><button class="btn" id="pMu">' + (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music') + '</button><button class="btn" id="pRu">❓ ' + T('r_title') + '</button><button class="btn bad" id="pQ">' + T('on_back_room') + '</button></div>', { dismiss: false }), q = function (i) { return m.el.querySelector(i); };
+    clearIn(); var m = modal('<h3>🌐 ' + esc(Net.mateName()) + '</h3><p class="mut" style="margin:0">' + T('level', { n: n }) + ' · ' + T('l' + n) + '</p><p style="margin:8px 0 0;line-height:1.45">' + esc(T('h' + n)) + '</p><p class="mut" style="margin:6px 0 0">' + T('on_live') + '</p><p class="mut" dir="ltr" style="margin:4px 0 0;font-size:12px">' + esc(Net.info()) + '</p><div class="btns"><button class="btn pri" id="pGo">▶ ' + T('resume') + '</button><button class="btn" id="pRe">↻ ' + T('restart') + '</button><button class="btn" id="pMi">' + (Net.link && Net.link.openMic ? '🔴 ' : '🔓 ') + T('v_open') + '</button><button class="btn" id="pMu">' + (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music') + '</button><button class="btn" id="pRu">❓ ' + T('r_title') + '</button><button class="btn bad" id="pQ">' + T('on_back_room') + '</button></div>', { dismiss: false }), q = function (i) { return m.el.querySelector(i); };
     q('#pGo').onclick = function () { closeModal(m); landscape(); }; q('#pRe').onclick = redo; q('#pRu').onclick = rulesModal; q('#pQ').onclick = function () { closeModal(m); quit(); };
     q('#pMi').onclick = function () { var L = Net.link, b = this; if (L) Promise.resolve(L.setOpenMic(!L.openMic)).then(function () { b.textContent = (L.openMic ? '🔴 ' : '🔓 ') + T('v_open'); }); };
     q('#pMu').onclick = function () { D.set.music = !D.set.music; save(); if (D.set.music) music.resume(); else music.stop(); this.textContent = (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music'); };
@@ -2374,13 +2366,15 @@ var Net = {
       onRelayNoLive: function () { snack(T('v_relay'), 4200); }, onMicError: function () { snack(T('v_denied')); }, onVersion: function () { snack(T('on_ver'), 4000); }
     }); return this.link;
   },
+  info: function () { var L = this.link, g = G.net(); return 'v' + APP_VERSION + ' · ' + (L ? (L.relayed ? 'relay' : 'direct') + ' · ' + this.status + (this.alive() ? '' : ' · no line') : 'off') + (g ? ' · ' + g.r.f + '/' + g.r.known + ' · ' + (g.ep % 1000) : ''); },
+  alive: function () { try { return this.link ? this.link.isLive() : false; } catch (e) { return false; } }, // the line itself, not the label of the last event
   send: function (m) { if (this.link) try { this.link.send(m); } catch (e) {} }, fast: function (m) { if (this.link) try { return this.link.fast(m); } catch (e) {} return false; },
   hello: function () { var g = G.net(); this.send({ k: 'hi', v: APP_VERSION, name: D.set.name || '', inG: g ? g.ep : 0 }); },
   mateName: function () { return (this.mate && this.mate.name) || T('friend'); },
   same: function () { return !this.mate || this.mate.v === APP_VERSION; },
-  ready: function () { return this.status === 'open' && !!this.mate && this.same() && this.roster.filter(function (p) { return p.online; }).length >= 2; },
+  ready: function () { return this.alive() && !!this.mate && this.same() && this.roster.filter(function (p) { return p.online; }).length >= 2; },
   onMessage: function (m) {
-    if (!m) return; var g = G.net();
+    if (!m) return; var g = G.net(); if (m.k === 'i2') { if (m.m) G.onNet(m.m); return; } // the quick lane was full for a while
     if (m.k === 'hi') { this.mate = { name: String(m.name || '').slice(0, 14), v: m.v }; if (g && m.inG !== g.ep && (this.isHost() || !m.inG)) this.back(); this.render(); return; }
     if (m.k === 'start') { while (modals.length) closeModal(); G.start(m.n, false, { me: this.isHost() ? m.who : 1 - m.who, who: m.who, hard: m.hard, ep: m.ep, st: m.st, f: m.f }); if (m.re) snack('↻ ' + T('restart'), 1400); return; }
     if (m.k === 'bye') { G.friendLeft(); return; }
