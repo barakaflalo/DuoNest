@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b0d">
+<title>DuoNest</title>
+<meta name="description" content="DuoNest — זיק האש ופתית השלג פותרים יחד חידות במגדל העתיק.">
+<meta property="og:title" content="DuoNest · AppNest">
+<meta property="og:description" content="אש וקרח · שניים · מגדל אחד מלא חידות">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{--bg:#0b0b0d;--bg2:#141418;--card:#17171c;--line:#3a3220;--acc:#d4af37;--acc2:#f3d77a;--txt:#f3efe4;--mut:#a29c8c;--ok:#4fd27b;--bad:#ff5d6c;--rad:16px}
+body.th-emerald{--bg:#07110d;--bg2:#0d1b15;--card:#10211a;--line:#1f4a37;--acc:#3ddc97;--acc2:#a8f3cf;--txt:#eafaf2;--mut:#8fb5a3}
+body.th-ocean{--bg:#061020;--bg2:#0b1a30;--card:#0f2038;--line:#1f3d66;--acc:#4cc3ff;--acc2:#b4e6ff;--txt:#eaf6ff;--mut:#8aa8c4}
+body.th-ruby{--bg:#12070a;--bg2:#1d0c11;--card:#231017;--line:#56202f;--acc:#ff5a7a;--acc2:#ffb3c2;--txt:#fff0f3;--mut:#c49aa4}
+body.th-day{--bg:#f6f1e6;--bg2:#ece5d4;--card:#fffdf8;--line:#d8c9a4;--acc:#9a7414;--acc2:#6d520c;--txt:#1d1a14;--mut:#6f6754}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Rubik,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg);animation:fin .22s ease}
+.screen.on{display:flex}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.top h2{flex:1;margin:0;font-size:19px;font-weight:700}
+.bk{border:1px solid var(--acc);background:transparent;border-radius:12px;padding:8px 12px;font-weight:700;color:var(--acc);white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;display:grid;place-items:center}
+.body{flex:1;overflow:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:14px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-size:17px}
+.btn.pri{background:var(--acc);color:#111;border-color:var(--acc)}
+body.th-day .btn.pri{color:#fff}
+.btn.sm{padding:10px;font-size:15px;width:auto}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center}
+.mut{color:var(--mut);font-size:14px}
+/* home */
+#home{background:#05070a }
+#homeCv{display:none}
+#homeCv{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hwrap{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 25%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.6))}
+body.th-day .hwrap{background:linear-gradient(180deg,rgba(246,241,230,.85),rgba(246,241,230,.35) 40%,rgba(246,241,230,.9))}
+.htop{display:flex;justify-content:space-between;gap:8px}
+.htop .grp{display:flex;gap:8px}
+.logo{text-align:center;margin:22vh 0 1.5vh}
+.logo h1{margin:0;font-size:46px;letter-spacing:.5px;font-weight:900;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.logo p{margin:6px 0 0;color:var(--txt);opacity:.85;font-size:15px}
+.menu{display:grid;gap:9px;margin-bottom:auto;max-width:460px;width:100%;align-self:center}
+.mb{display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:18px;border:1px solid var(--acc);background:rgba(10,10,14,.72);backdrop-filter:blur(4px);font-size:19px;font-weight:800;text-align:start}
+body.th-day .mb{background:rgba(255,253,248,.85)}
+.mb.pri{background:var(--acc);color:#111}
+body.th-day .mb.pri{color:#fff}
+.mb .em{font-size:28px;width:36px;text-align:center}
+.mb small{display:block;font-size:12.5px;font-weight:500;opacity:.8;margin-top:2px}
+.badge{text-align:center;font-size:12px;color:var(--mut);margin-top:10px}
+.badge b{color:var(--acc)}
+/* levels */
+.lgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.lt{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px;position:relative}
+.lt.open{border-color:var(--acc)}
+.lt .st{font-size:11px;color:var(--acc);letter-spacing:-1px;height:13px}
+.lt.lock{opacity:.4}
+.lt .rv{position:absolute;top:3px;inset-inline-end:5px;font-size:12px}
+/* duel */
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.bot{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;text-align:start}
+.bot.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.bot b{font-size:17px;display:block}
+.bot span{font-size:12.5px;color:var(--mut)}
+/* skins */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:center}
+.sk canvas{width:100%;height:70px;display:block}
+.sk.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.sk.lock{opacity:.55}
+.sk b{display:block;margin:4px 0}
+/* game */
+#game{background:#05101a}
+.hud{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(0,0,0,.35)}
+.hud .ib{width:42px;height:42px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff}
+.hmid{flex:1;min-width:0}
+.hl{display:flex;justify-content:space-between;font-size:13px;color:#d9e6f2;font-weight:700;gap:6px}
+.hearts{letter-spacing:1px;white-space:nowrap}
+.bar{position:relative;height:12px;border-radius:7px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:7px;transition:width .35s}
+.bar .p1{background:linear-gradient(90deg,#38c172,#9ff0b8)}
+.bar .p2{background:linear-gradient(90deg,#a855f7,#e2b4ff)}
+.bar .tg{position:absolute;inset-block:-2px;width:2px;background:#fff;opacity:.9}
+.bar.duo{display:flex}
+#stage{flex:1;position:relative;touch-action:none;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:17px;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;z-index:5;border:1px solid rgba(255,255,255,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.hint{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 6px #000;pointer-events:none;animation:pulse 1.4s infinite}
+.hint small{display:block;font-weight:500;font-size:13px;opacity:.85}
+@keyframes pulse{50%{opacity:.55}}
+.pad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.35)}
+body.pad-on .pad{display:grid}
+.pad button{border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:24px;touch-action:none}
+.pad button:active{background:rgba(255,255,255,.25)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px;animation:fin .2s}
+.md{background:var(--card);border:1px solid var(--acc);border-radius:20px;padding:18px;width:100%;max-width:400px;max-height:88vh;overflow:auto;text-align:center}
+.md h3{margin:4px 0 10px;font-size:24px}
+.md .stars{font-size:38px;color:var(--acc);letter-spacing:4px;margin:4px 0}
+.md .stars .off{opacity:.2}
+.md .btns{display:grid;gap:9px;margin-top:14px}
+.stat{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:15px}
+.tut .ill{font-size:64px;margin:6px 0}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+/* settings */
+.fld{margin-bottom:14px}
+.fld label{display:block;font-weight:700;margin-bottom:7px}
+.fld input,.fld select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+.chip.on{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tg2{width:54px;height:30px;border-radius:15px;background:var(--line);position:relative;border:0}
+.tg2::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tg2.on{background:var(--acc)}
+.tg2.on::after{inset-inline-start:27px}
+.rules p{line-height:1.6;margin:0 0 10px}
+.rules .ic{font-size:22px;margin-inline-end:6px}
+.snack{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:12px;z-index:90;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.snack.on{opacity:1}
+.abicon{width:84px;height:84px;border-radius:22px;display:block;margin:4px auto 8px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv span:first-child{color:var(--mut)}
+
+/* ── DuoNest ── */
+#home{background:#0b0b0d}#homeCv{display:block;opacity:1}
+.hwrap{background:linear-gradient(180deg,rgba(6,5,14,.15),rgba(6,5,14,0) 30%,rgba(6,5,14,.75) 48%,rgba(6,5,14,.94) 60%)}
+body.th-day .hwrap{background:linear-gradient(180deg,rgba(246,241,230,.1),rgba(246,241,230,0) 30%,rgba(246,241,230,.85) 47%,var(--bg) 56%)}
+.hmain{margin-top:auto;display:flex;flex-direction:column}
+.logo{margin:0 0 16px}.logo h1{font-size:60px;letter-spacing:-1.5px;background:none;color:inherit;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55));direction:ltr;line-height:1}
+.lf{color:#ff7a2a}.li{color:#58c4ff}body.th-day .lf{color:#d94f0c}body.th-day .li{color:#1273bd}
+.logo p{font-weight:600;opacity:1;margin-top:8px}
+.menu{margin:0 auto;gap:10px}.mb.pri{font-size:22px;padding:14px 18px}.mb.pri .em{font-size:22px}
+.mb.mode{align-items:center}.mb.mode.sel{box-shadow:0 0 0 2px var(--acc) inset}.mb.mode:not(.sel){border-color:var(--line)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mrow .mb{font-size:16px;padding:10px 12px;gap:9px}.mrow .mb .em{font-size:22px;width:26px}
+.badge{padding-top:12px;margin-top:0}
+.modes2{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:760px;margin:0 auto 14px}.modes2 .chip{min-height:46px;border-radius:14px}
+.lgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;max-width:760px;margin:0 auto}
+.lv{padding:0;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;text-align:start;display:flex;flex-direction:column;position:relative}
+.lv canvas{display:block;width:100%;aspect-ratio:23/13;background:#15122a}
+.lv .lt2{padding:8px 11px 10px}.lv b{display:block;font-size:16px;line-height:1.25}.lv small{color:var(--mut);font-size:13px;display:flex;justify-content:space-between;align-items:center;min-height:20px;margin-top:3px}
+.lv em{font-style:normal;color:var(--acc);font-size:17px;direction:ltr}.lv u{text-decoration:none;opacity:.25}
+.lv.cur{border:2px solid var(--acc)}.lv.lock canvas{filter:grayscale(1) brightness(.4)}.lv.lock{color:var(--mut)}
+#game{background:#0c0a18;direction:ltr}#stage{overflow:hidden}
+.ghud{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));pointer-events:none;z-index:6;color:#fff}
+.ghud .ib{pointer-events:auto;background:rgba(20,16,40,.8);border-color:rgba(255,255,255,.22);color:#fff;width:42px;height:42px}.gl{display:flex;gap:8px}
+.gr{display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums;min-height:42px}
+#gGems{display:flex;gap:10px}#gGems i{font-style:normal}#gGems .g0{color:#ff9a5a}#gGems .g1{color:#7fd8ff}#gTime.late{color:#b9b3d0}
+.ctl{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:none}
+#cL{left:calc(8px + env(safe-area-inset-left))}#cR{right:calc(8px + env(safe-area-inset-right))}
+.joy2{width:112px;height:112px;border-radius:50%;position:relative;touch-action:none;background:radial-gradient(circle,rgba(255,255,255,.05) 40%,rgba(255,255,255,.16));border:2px solid rgba(255,255,255,.35)}
+.joy2 i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#b9b3e0 55%,#5a5488);box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.joy2 u{position:absolute;text-decoration:none;color:rgba(255,255,255,.55);font-size:15px;line-height:1}.joy2 .a{left:7px;top:48px}.joy2 .b{right:7px;top:48px}.joy2 .c{left:48px;top:5px}
+.arr{display:flex;gap:6px;touch-action:none}.arr b,.cb{display:grid;place-items:center;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(30,25,60,.72);color:#fff;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.arr b{width:58px;height:78px;font-size:24px}.arr b.dn,.cb.dn{background:rgba(255,255,255,.32)}
+.cb{width:66px;height:66px;font-size:28px;border-radius:50%}.cb.jump{width:92px;height:92px;font-size:36px}
+.c0 .joy2{border-color:#ff9a5a}.c1 .joy2{border-color:#6fc8ff}.c0 .pw{border-color:#ff9a5a;background:rgba(150,50,10,.8)}.c1 .pw{border-color:#6fc8ff;background:rgba(15,75,140,.8)}
+.c0 .joy2 i{background:radial-gradient(circle at 35% 28%,#ffe3c2,#ff8a3a 55%,#a63a08)}.c1 .joy2 i{background:radial-gradient(circle at 35% 28%,#fff,#7fccff 55%,#1a64ac)}
+.cb.sw2{background:rgba(30,25,60,.8);border-color:#fff}.cb canvas{pointer-events:none}
+.pair{display:flex;gap:8px;align-items:center}
+.hint{bottom:auto;top:8%;font-size:17px;padding:0 24%;animation:none;transition:opacity .4s;direction:inherit;z-index:4}.hint>div{display:inline-block;background:rgba(14,10,30,.88);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:9px 16px;line-height:1.4}
+.toast{top:40%;font-size:18px;background:rgba(14,10,30,.9);white-space:normal;width:max-content;max-width:70%;text-align:center;border-radius:14px}
+.watch{display:none;position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;background:rgba(14,10,30,.92);color:#fff;border:1px solid var(--acc);border-radius:16px;padding:8px 10px 8px 16px;align-items:center;gap:14px;font-weight:700;white-space:nowrap}
+body.watching .watch{display:flex}body.watching .ctl,body.watching #gRe{display:none}
+.goal{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;color:var(--mut);padding:2px}.goal span{opacity:.3}.goal.ok{color:var(--txt)}.goal.ok span{color:var(--acc);opacity:1}
+.md .stars{direction:ltr;font-size:46px;line-height:1.1}.md .stars span{display:inline-block}.md .stars .pop{animation:pop .4s backwards}@keyframes pop{from{transform:scale(.2)}to{transform:none}}
+.tcv{display:flex;justify-content:center;gap:10px;min-height:92px;align-items:center;font-size:44px}.chips .chip{min-height:44px}
+.rules .rr{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;line-height:1.55;max-width:680px;margin-inline:auto}.rules .rr>span:first-child,.rules .rr>canvas{flex:none;width:44px;text-align:center;font-size:28px;line-height:1.3}
+.body>.card,.abtn{max-width:680px;margin-inline:auto}
+@media (orientation:portrait){.ctl{bottom:calc(30px + env(safe-area-inset-bottom))}#cL{left:22px}#cR{right:22px}.joy2{width:136px;height:136px}.joy2 .a,.joy2 .b{top:60px}.joy2 .c{left:60px}.arr b{width:70px;height:88px}.hint{padding:0 14px;top:auto;bottom:310px}.toast{top:16%;max-width:90%}.cb.jump{width:104px;height:104px}}
+@media (max-height:700px) and (orientation:portrait){.logo h1{font-size:46px}.logo{margin-bottom:10px}.mb{padding:9px 14px}.mb.pri{padding:11px 16px}.menu{gap:7px}.hint{bottom:260px}}
+@media (orientation:landscape) and (max-height:560px){
+.hwrap{background:linear-gradient(90deg,rgba(6,5,14,.25),rgba(6,5,14,.7));padding-top:8px}body.th-day .hwrap{background:rgba(246,241,230,.78)}
+.hmain{flex-direction:row;align-items:center;justify-content:center;gap:4vw;margin:auto 0}.logo{margin:0}.logo h1{font-size:54px}.menu{margin:0;max-width:430px;gap:8px}.mb{padding:8px 13px;font-size:17px}.mb.pri{padding:10px 14px;font-size:20px}.badge{padding-top:4px}
+.md{max-width:560px;max-height:94vh;padding:12px 18px}.md .btns{grid-template-columns:1fr 1fr;margin-top:10px}.md .btns .btn{padding:11px}.md .stars{font-size:38px}.md h3{margin:0 0 4px}.ov{padding:8px}.top{padding-top:6px;padding-bottom:6px}
+.ghud{padding-top:8px}.gr{flex-direction:column;align-items:flex-end;gap:2px;font-size:16px}.gl{flex-direction:column}#gGems{gap:8px}}
+@media (orientation:landscape) and (max-height:340px){.cb.jump{width:80px;height:80px}.cb{width:56px;height:56px}.joy2{width:100px;height:100px}.joy2 .a,.joy2 .b{top:42px}.joy2 .c{left:42px}.ctl{gap:7px;bottom:6px}}
+@media (hover:hover) and (pointer:fine){.hint{font-size:18px}}
+@media (orientation:landscape){.watch{bottom:auto;top:calc(5px + env(safe-area-inset-top));padding:4px 6px 4px 14px;font-size:14px}.watch .btn{padding:7px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<section class="screen on" id="home">
+  <canvas id="homeCv"></canvas>
+  <div class="hwrap">
+    <div class="htop"><div class="grp"><button class="ib" id="hTheme" aria-label="theme">◐</button><button class="ib" id="hSet" aria-label="settings">⚙️</button></div><div class="grp"><button class="ib" data-go="rules" aria-label="how to play">❓</button><button class="ib" id="hAbout" aria-label="about">ℹ️</button></div></div>
+    <div class="hmain"><div class="logo"><h1><span class="lf">Duo</span><span class="li">Nest</span></h1><p data-t="tagline"></p></div>
+    <div class="menu">
+      <button class="mb pri" id="hPlay"><span class="em">▶</span><span><span id="hPlayT"></span><small id="hPlaySub"></small></span></button>
+      <div class="mrow"><button class="mb mode" data-mode="solo"><span class="em">👤</span><span><span data-t="m_solo"></span><small data-t="m_solo_d"></small></span></button><button class="mb mode" data-mode="duo"><span class="em">👥</span><span><span data-t="m_duo"></span><small data-t="m_duo_d"></small></span></button></div>
+      <button class="mb" data-go="levels"><span class="em">🗼</span><span><span data-t="map"></span><small id="hMapSub"></small></span></button>
+    </div></div>
+    <div class="badge">AppNest · <b>DuoNest</b> · v<span class="ver"></span></div>
+  </div>
+</section>
+<section class="screen" id="levels"><div class="top"><button class="bk" data-back></button><h2 data-t="map"></h2><span class="mut" id="lvStars"></span></div><div class="body"><div class="modes2" id="lvMode"></div><div class="lgrid2" id="lgrid"></div></div></section>
+<section class="screen" id="rules"><div class="top"><button class="bk" data-back></button><h2 data-t="r_title"></h2></div><div class="body rules" id="rulesBody"></div></section>
+<section class="screen" id="settings"><div class="top"><button class="bk" data-back></button><h2 data-t="settings"></h2></div><div class="body" id="setBody"></div></section>
+<section class="screen" id="about"><div class="top"><button class="bk" data-back></button><h2 data-t="about"></h2></div><div class="body" id="abBody"></div></section>
+<section class="screen" id="game">
+  <div id="stage"><canvas id="cv"></canvas>
+    <div class="ghud"><div class="gl"><button class="ib" id="gPause" aria-label="pause">⏸</button><button class="ib" id="gRe" aria-label="restart">↻</button></div><div class="gr"><span id="gTime">0:00</span><span id="gGems"></span></div></div>
+    <div class="toast" id="toast"></div><div class="hint" id="hint"></div><div class="watch" id="watch"><span data-t="watching"></span><button class="btn sm pri" id="wStop" data-t="watch_stop"></button></div>
+    <div class="ctl" id="cL"></div><div class="ctl" id="cR"></div>
+  </div>
+</section>
+<div class="snack" id="snack"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script>/* DuoNest levels. 24x14 tiles.
+   # wall  / \ slope  - thin platform  L lava  W water  M goo  S ice wall  X crate  r/b gems  F/I doors  1/2 start
+   A-E floor buttons (held)  l m n levers  T U V torches.  gates: x,y,w,h, travel dx/dy, opened by any of "by" */
+(function (root) {
+root.DUO_LEVELS = [
+{ par: 55, map: [ // 1 first steps
+'########################',
+'#                      #',
+'#                      #',
+'#        r    b        #',
+'#                  F I #',
+'#    ###################',
+'#                      #',
+'#--                    #',
+'#      b      r        #',
+'###################    #',
+'#                      #',
+'#                    --#',
+'#1 2     r     b       #',
+'######LLL####WWW########'], gates: [] },
+{ par: 65, map: [ // 2 hold the button
+'########################',
+'#                      #',
+'#                      #',
+'#                      #',
+'#        b   r     F I #',
+'#    ###################',
+'#                      #',
+'#--                    #',
+'#  r C         D  b    #',
+'###################    #',
+'#                      #',
+'#                    --#',
+'#1 2 A        B  r  b  #',
+'########################'], gates: [{ x: 9, y: 10, by: 'AB' }, { x: 10, y: 6, by: 'CD', c: 1 }] },
+{ par: 55, map: [ // 3 ice bridge, ice wall
+'########################',
+'#                      #',
+'#                      #',
+'#      b         r     #',
+'#                  F I #',
+'#    ####WWWWWWW########',
+'#        S             #',
+'#--      S             #',
+'#    r   S     b       #',
+'###################    #',
+'#                      #',
+'#                    --#',
+'#1 2   r    b          #',
+'######WWWWWWWW##########'], gates: [] },
+{ par: 65, map: [ // 4 the crate and the lift
+'########################',
+'#                      #',
+'#                      #',
+'#          r    b      #',
+'#                  F I #',
+'#    ###################',
+'#                      #',
+'#--                    #',
+'#  b     /##\\   r C    #',
+'###################    #',
+'#                      #',
+'#                      #',
+'#1 2  X     A  Brb     #',
+'########################'], gates: [{ x: 14, y: 10, by: 'A' }, { x: 19, y: 12.75, w: 4, h: .5, dy: -3.75, by: 'BC', c: 1 }], aim: [[0, 12.5, 13]] },
+{ par: 50, map: [ // 5 prison of ice, torch
+'########################',
+'#                      #',
+'#                      #',
+'#       b      r       #',
+'#                  F I #',
+'#    ######MMM##########',
+'#                      #',
+'#--                    #',
+'#  r    T      b       #',
+'##########WWWWWW###    #',
+'#          S    S      #',
+'#          S    S    --#',
+'#1    r  b S 2  S      #',
+'####LLLL###########LL###'], gates: [{ x: 5, y: 6, by: 'T' }] },
+{ par: 30, map: [ // 6 two ways
+'########################',
+'#                      #',
+'#                      #',
+'#     r          b     #',
+'# l       F  I       p #',
+'#--##################--#',
+'#          ##          #',
+'#  ---     ##     ---  #',
+'#   r      ##      b   #',
+'#  ##################  #',
+'#                      #',
+'#--                  --#',
+'#         b12r         #',
+'####LLLLLL####WWWWWW####'], gates: [{ x: 4, y: 1, h: 4, by: 'p', inv: 1, c: 1 }, { x: 19, y: 1, h: 4, by: 'l' }] },
+{ par: 75, map: [ // 7 the ferry and the boat
+'########################',
+'#                      #',
+'#                      #',
+'#        b     r       #',
+'#                  F I #',
+'#    ####LL###WW########',
+'#                      #',
+'#--        b           #',
+'#  r            X      #',
+'########LLLLLLL####    #',
+'#                      #',
+'#                    --#',
+'#1 2A     r  b    B    #',
+'######MMMMMMMMMM########'], gates: [{ x: 6, y: 12.95, w: 3, h: .3, dx: 7, by: 'AB' }], aim: [[0, 8.5, 9.28]] },
+{ par: 70, map: [ // 8 two crates
+'########################',
+'#                      #',
+'#                      #',
+'#       r       b      #',
+'#                  F I #',
+'#    ##MMM##############',
+'#                      #',
+'#--                    #',
+'#  b    r  /###\\       #',
+'######MM###########    #',
+'#            X         #',
+'#          ###       --#',
+'#1 2 A  SXS   b rB     #',
+'########################'], gates: [{ x: 18, y: 10, by: 'AB', all: 1 }], aim: [[0, 13.8, 13], [1, 5.5, 13]] },
+{ par: 55, map: [ // 9 against the clock
+'########################',
+'#                      #',
+'#                      #',
+'#    b            r    #',
+'#                  F I #',
+'#    ####MM###MM########',
+'#                      #',
+'#--                    #',
+'# b   r  T       U     #',
+'######LLL##WWWWWW##    #',
+'#                      #',
+'#                    --#',
+'#1A 2    r   b   B     #',
+'####WWWWWWWWWWW#########'], gates: [{ x: 10, y: 10, by: 'AB' }, { x: 4, y: 6, by: 'TU', all: 1, c: 1 }] },
+{ par: 40, map: [ // 10 the heart of the tower
+'########################',
+'#              S       #',
+'#              S       #',
+'#    r         S  b    #',
+'#         F I  S       #',
+'#--####WWW########LL#--#',
+'#          ##          #',
+'#-         ##         -#',
+'# r    C   ##       b D#',
+'#########  ##  #########',
+'#          ##          #',
+'#        --##--        #',
+'#1   rA    ##  B  b   2#',
+'###LLL##########MM######'], gates: [{ x: 8, y: 10, by: 'B' }, { x: 17, y: 10, by: 'A', c: 1 }, { x: 3, y: 6, by: 'D' }, { x: 19, y: 6, by: 'C', c: 1 }] },
+];
+})(typeof window !== 'undefined' ? window : globalThis);
+window.DUO_SOL = ["e6f26e16f26e16f26e16f26e28f30e3c2a6b30a3c2b30a3c9g6l26k16l30k3i9l26k16l30k3i9a18b26a16b26a16b30a3c2e6f30e3c2f30e3c18Qi4l26k16l14k3i3h30g3i2h26g16h26g16h30g3i9g18h26g16l14k3i3l30k3i2l26k25l30k3i18l26k25l30k3i18f26e25f26e25f14e3c53","k18i20e6f26e16f26e16f26e16f26e16b30a3c9l26k16l26k16l26k16l26k16l14k3i3g6h30g3i2h30g3i9f30e3c9f30e3c2a6b14a3c3b26a16b26a16b26a16b26a16b14a3c3e6f30e3c2f26e25f30e3c18b26a25b26a27c15f14e3c26g18h26g16h26g16h30g3i2k6l14k3i3l26k25l26k25l26k25l30k3i18a12b14a3c3e6f30e3c2e6f26e25f26e25f30e3c45","k12Qi4k6l26k16l30k3i9f30e3c9f30e3c9Qi4l26k16l26k16l14k3i3h30g3i2h30g3i9e12f26e16f26e16f30e3c9f14e3c3b30a3c2b26a16b30a3c9Pc4b30a3c9b30a3c9h26g16h26g16h26g16h14g3i3l30k3i2l14k3i26k12Qi4g12k6a6b14a3c3e6f30e3c2e6f26e25f26e25f30e3c18k12Qi4k6l26k25l26k25l30k3i18c27","e6f26e142c20l26k16l26k16l26k16l26k22l14k3i26f26e22c20e12a12c40g6j14h12g3i13f14e3c26h30g3i9a6b26a28e30f14e3f30e3c7f14e3c26l30k3i9e6a30e6b30a3c8g12h26g16h30g3i2h30g2h26g16h14g3i3l30k3i2l26k25l26k25l14k3i26k6l14k3i26l30k3i18a6b26a16b30a3c2a6b30a3c4b30a3c2e6f30e3c2e6f26e25f26e25f30e3c45","e6f26e17f26e23Pc4e6g6h30g3i9e6f26e16Pc4a12e6k6l26k16l26k16l30k3i2g6h30g3i2g6Qi4j14h12g3i13f26e16f26e16b14a3c3b30a3c2b26a22b26a16Pc4a24b30a3c9b14a3c3f30e3c2f14e3c26f26e25f26e25f30e3c18Qi4g18h26g16h26g22h30g3i2l30k3i2l30k3i18k18l26k25l26k25l14k3i26c27","f14e3c26a18b26a17b26a23b14a3c3f30e3c2e6a6Qi4h14g3i26l26k16l26k16Qi4k6l24k6h30g3i2l24k6h14g3i3b14a3c3a6f30e3c2e30f30e3c18g30h26g25k6c24","k6l30k3i9f30e3c9a6e12c20a6c20e6c20a6c40k6l14k3i26b14a3c26f30e3c9f14e3c26k18i20k12g12i20k6i40g6i20e18f30e3c8l30k3i2h30g3i22e18f14e3c4b30a3c22g6h14g3i19a18e36a6b25f10b10c20e6c20e6a18c20e6c20e6f14e3c3a6b30a3c2a18e6a156c20j14h12g3i1h14g3i17b30a3c16d14b12a3c13a18b14a3c3f30e3c2f26e26f30e3c16f30e3c18g6h30g3i2k6l14k3i5l26k25l26k25l26k25l30k3i18f30e3c45","e6f26e16f30e3c2Pc4b14a3c15f30e3c3a6f14e3c15k6l26k16l30k3i9k12l20k6g30h10g90h14g3i19a6b10a6e6f24e36a6b20a12f14e3c8e12f80c20k6l30k2l83k6l26k16l14k3i3g6h30g3i22f26e16f14e3c3a6b30a3c22a12b30a3c2b14a3c8b30a2b26a16b30a3c2e12f30e3c2e6f30e3c18g12h30g3i2h14g3i8h30g2h30g3i9h30g3i9k6h14g3i3l30k3i2l26k25l30k3i18l30k3i18k18l30k3i18e18f26e25f30e3c45","Qi4g18i20e12f26e16f26e16f26e16f30e3c9l30k3i9l30k3i9l26k16l26k16l30k3i9e12f30e3c2a6b30a3c2Pc4l14k3i3h30g3i22Qi4b26a16b30a3c9Pc4a18b26a16b30a3c2e12f30e3c2e6f26e25f26e25f14e3c26g18h26g16h26g16h30g3i9h26g16l14k3i3l30k3i22l26k25l30k3i18l26k25l30k3i18f14e3c53","e18f30e3c9h26g16h30g3i9e18f14e3c3b30a3c2f14e3c26h14g3i3j14l12k3i26a12c20k12l30k3i9l30k3i9a30b30a3c9b14a3c3f30e3c2e12f26e25f26e25Pc4a6c20l14k3i3h14g3i3h30g3i18g24h30g3i18a6b30a3c45"];
+/* DuoNest engine — pure rules, no DOM, fixed step, fully deterministic.
+   Units are tiles. A body is x = centre, y = feet. Player 0 = Zik (fire), player 1 = Flake (ice). */
+(function (root) {
+'use strict';
+var DT = 1 / 60, W = 24, H = 14, GR = 27, VJ = 11.5, SPD = 5.4, STEP = .36, POOL = .28, FRZ = 8, PW = .6, PH = .86;
+
+function create(n, opt) {
+  opt = opt || {}; var L = opt.L || root.DUO_LEVELS[n - 1], S = { n: n, L: L, t: 0, map: [], pl: [], boxes: [], gates: [], btn: [], lev: [], tor: [], ice: [], pools: [], gems: [], doors: [], over: 0, winT: 0, falls: 0, ev: [], used: 0 };
+  var y, x, c, m = L.map;
+  for (y = 0; y < H; y++) { S.map.push([]); for (x = 0; x < W; x++) {
+    c = m[y][x] || ' '; var t = ' ';
+    if (c === '#' || c === '/' || c === '\\' || c === '-') t = c;
+    else if (c === 'L' || c === 'W' || c === 'M') t = c;
+    else if (c === 'S') { t = 'S'; S.ice.push({ x: x, y: y, m: 0 }); }
+    else if (c === 'r' || c === 'b') S.gems.push({ x: x + .5, y: y + .5, c: c === 'r' ? 0 : 1, got: 0 });
+    else if (c === 'F' || c === 'I') S.doors[c === 'F' ? 0 : 1] = { x: x + .5, y: y + 1, on: 0 };
+    else if (c === '1' || c === '2') S.pl[+c - 1] = body(+c - 1, x + .5, y + 1);
+    else if (c === 'X') S.boxes.push({ x: x + .5, y: y + 1, vy: 0, w: .96, h: .96, box: 1, gr: 1, vis: 0 });
+    else if ('ABCDE'.indexOf(c) >= 0) S.btn.push({ id: c, x: x, y: y, on: 0, h: 0 });
+    else if ('lmnpq'.indexOf(c) >= 0) S.lev.push({ id: c, x: x, y: y, on: c > 'n' ? 1 : 0 });
+    else if ('TUV'.indexOf(c) >= 0) S.tor.push({ id: c, x: x, y: y, on: 0 });
+    S.map[y].push(t);
+  } }
+  // pools: runs of the same liquid
+  S.pool = {}; for (y = 0; y < H; y++) for (x = 0; x < W; x++) { c = S.map[y][x]; if ('LWM'.indexOf(c) < 0 || c === ' ') continue; var pv = S.pools[S.pools.length - 1]; if (!(pv && pv.y === y && pv.x1 === x && pv.k === c)) { pv = { k: c, y: y, x0: x, x1: x, f: 0 }; S.pools.push(pv); } pv.x1 = x + 1; S.pool[y * W + x] = pv; }
+  // ice blocks melt as a connected group
+  S.ice.forEach(function (a) { a.g = a; }); function find(a) { while (a.g !== a) a = a.g; return a; }
+  S.ice.forEach(function (a) { S.ice.forEach(function (b) { if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) find(a).g = find(b); }); });
+  S.ice.forEach(function (a) { a.id = S.ice.indexOf(find(a)); }); S.ice.forEach(function (a) { delete a.g; });
+  S.gates = (L.gates || []).map(function (g) { return { x: g.x, y: g.y, w: g.w || 1, h: g.h || 3, dx: g.dx || 0, dy: g.dy == null ? (g.dx ? 0 : -(g.h || 3)) : g.dy, by: g.by, all: !!g.all, inv: !!g.inv, c: g.c || 0, p: 0, on: 0, cx: g.x, cy: g.y, ch: g.h || 3, re: g.dy == null && !g.dx ? 1 : 0 }; });
+  return S;
+}
+function body(c, x, y) { return { c: c, x: x, y: y, vx: 0, vy: 0, w: PW, h: PH, gr: 1, face: c ? -1 : 1, d: 0, jh: 0, buf: 0, coy: 0, cut: 0, cd: 0, dead: 0, sx: x, sy: y, st: 0, at: 0, vis: 0, sq: 0 }; }
+
+/* ── what is solid ── fn(left, top, right, bottom, kind, ref) for everything that touches the box */
+var OB = [], ON = 0;
+function add(l, t, r, b, k, o) { var q = OB[ON]; if (!q) q = OB[ON] = {}; q.l = l; q.t = t; q.r = r; q.b = b; q.k = k; q.o = o; ON++; }
+function near(S, l, t, r, b, me) {
+  ON = 0; var x0 = Math.max(0, Math.floor(l)), x1 = Math.min(W - 1, Math.floor(r)), y0 = Math.max(0, Math.floor(t)), y1 = Math.min(H - 1, Math.floor(b)), x, y, c, i, g, p;
+  for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) {
+    c = S.map[y][x]; if (c === ' ') continue;
+    if (c === '#') add(x, y, x + 1, y + 1, 0, null);
+    else if (c === 'S') { if (iceAt(S, x, y)) add(x, y, x + 1, y + 1, 0, null); }
+    else if (c === '-') add(x, y, x + 1, y + .3, 1, null);
+    else if (c === '/' || c === '\\') { if (me.box) add(x, y, x + 1, y + 1, 0, null); }
+    else { p = S.pool[y * W + x]; add(x, y + (p.f > 0 ? 0 : POOL), x + 1, y + 1, 0, null); }
+  }
+  for (i = 0; i < S.gates.length; i++) { g = S.gates[i]; if (g.cx < r && g.cx + g.w > l && g.cy < b && g.cy + g.ch > t && g.ch > .02) add(g.cx, g.cy, g.cx + g.w, g.cy + g.ch, 0, g); }
+  for (i = 0; i < S.boxes.length; i++) { g = S.boxes[i]; if (g !== me && g.x - .48 < r && g.x + .48 > l && g.y - .96 < b && g.y > t) add(g.x - .48, g.y - .96, g.x + .48, g.y, 2, g); }
+}
+function iceAt(S, x, y) { for (var i = 0; i < S.ice.length; i++) if (S.ice[i].x === x && S.ice[i].y === y) return S.ice[i].m < .3; return false; }
+function slopeY(S, x, y) { // surface of a slope under (or just inside) this point, else null
+  for (var k = 0; k < 2; k++) { var ty = Math.floor(y - .002) + k, tx = Math.floor(x), c = S.map[ty] && S.map[ty][tx]; if (c === '/') return ty + 1 - (x - tx); if (c === '\\') return ty + (x - tx); if (c === '#') return null; }
+  return null;
+}
+function free(S, o, x, y) { var hw = o.w / 2 - .01, i, q; near(S, x - hw, y - o.h + .02, x + hw, y - .02, o); for (i = 0; i < ON; i++) { q = OB[i]; if (q.k !== 1 && q.l < x + hw && q.r > x - hw && q.t < y - .02 && q.b > y - o.h + .02) return false; } return true; }
+
+function moveX(S, o, dx) {
+  if (!dx) return 0; var hw = o.w / 2, up = o.gr && !o.box ? STEP : .02, nx = o.x + dx, i, q, l, r, hit = 0, box = null, x0 = o.x;
+  near(S, nx - hw, o.y - o.h, nx + hw, o.y, o);
+  for (i = 0; i < ON; i++) { q = OB[i]; if (q.k === 1 || q.t >= o.y - up || q.b <= o.y - o.h + .02) continue; l = nx - hw; r = nx + hw; if (q.l >= r || q.r <= l) continue;
+    if (dx > 0 ? o.x + hw > q.l + .02 : o.x - hw < q.r - .02) continue; // already inside: let it walk out
+    if (q.k === 2) box = q.o; nx = dx > 0 ? Math.min(nx, q.l - hw - .0005) : Math.max(nx, q.r + hw + .0005); hit = 1; }
+  if (box && !o.box && o.gr && box.gr) { var bx = box.x, m = dx * .5, tx = bx + m; if (free(S, box, tx, box.y) && !(others(S, o, tx, box))) { box.x = tx; nx = o.x + m; hit = 2; for (i = 0; i < 2; i++) { q = S.pl[i]; if (q !== o && q.on === box && free(S, q, q.x + m, q.y)) q.x += m; } } }
+  o.x = nx;
+  if (o.gr && !o.box) { near(S, nx - hw, o.y - STEP, nx + hw, o.y, o); var top = o.y; for (i = 0; i < ON; i++) { q = OB[i]; if (q.k === 1) continue; if (q.t < top && q.t >= o.y - STEP - .001 && q.l < nx + hw && q.r > nx - hw) top = q.t; } if (top < o.y) { if (free(S, o, nx, top)) { o.vis += o.y - top; o.y = top; } else { o.x = x0; hit = 1; } } var sy = slopeY(S, nx, o.y); if (sy != null && sy < o.y) { o.y = sy; } }
+  return hit;
+}
+function others(S, o, x, b) { for (var i = 0; i < 2; i++) { var p = S.pl[i]; if (p !== o && !p.dead && Math.abs(p.x - x) < .48 + p.w / 2 && p.y > b.y - b.h + .02 && p.y - p.h < b.y) return true; } return false; }
+
+function moveY(S, o, dy) {
+  var hw = o.w / 2 - (o.box ? .2 : .02), ny = o.y + dy, i, q, best, sy, was = o.gr;
+  if (dy >= 0) {
+    var reach = was ? Math.max(ny, o.y + (o.box ? .06 : STEP)) : ny; near(S, o.x - hw, o.y - .02, o.x + hw, reach + .02, o); best = 1e9; o.on = null;
+    for (i = 0; i < ON; i++) { q = OB[i]; if (q.l >= o.x + hw || q.r <= o.x - hw || q.t < o.y - .012 || q.t > reach) continue; if (q.t < best) { best = q.t; o.on = q.o; } }
+    if (!o.box) { sy = slopeY(S, o.x, o.y); if (sy != null && sy >= o.y - .2 && sy <= reach && sy < best) { best = sy; o.on = null; } }
+    if (best < 1e8) { if (best > o.y + .1 && was) o.vis += o.y - best; o.y = best; o.gr = 1; o.vy = 0; return; }
+    o.y = ny; o.gr = 0; o.on = null;
+  } else {
+    near(S, o.x - hw, ny - o.h, o.x + hw, o.y, o); o.gr = 0; o.on = null;
+    for (i = 0; i < ON; i++) { q = OB[i]; if (q.k === 1 || q.l >= o.x + hw || q.r <= o.x - hw) continue; if (q.b > ny - o.h && q.b <= o.y - o.h + .03) { ny = q.b + o.h + .0005; o.vy = 0; } }
+    o.y = ny;
+  }
+}
+
+/* ── input ── */
+function input(S, i, d, j) { var p = S.pl[i]; p.d = d; if (j && !p.jh) p.buf = .13; if (!j && p.jh && p.vy < -4 && !p.cut) { p.vy *= .5; p.cut = 1; } p.jh = j ? 1 : 0; }
+function power(S, i) {
+  var p = S.pl[i], k = 0, cy = p.y - .43; if (p.dead || p.cd > 0 || S.over) return false; p.cd = .55; p.at = .4;
+  if (i === 0) {
+    var ids = {}; S.ice.forEach(function (a) { if (!a.m && Math.abs(a.y + .5 - cy) < 1.7 && Math.abs(a.x + .5 - p.x) < 2.1) ids[a.id] = 1; });
+    S.ice.forEach(function (a) { if (ids[a.id] && !a.m) { a.m = .001; k = 1; S.ev.push({ k: 'melt', x: a.x + .5, y: a.y + .5 }); } });
+    S.tor.forEach(function (t) { if (!t.on && Math.abs(t.x + .5 - p.x) < 2 && Math.abs(t.y + .5 - cy) < 1.7) { t.on = 1; k = 1; S.ev.push({ k: 'torch', x: t.x + .5, y: t.y + .3 }); } });
+  } else S.pools.forEach(function (q) { if (q.k === 'W' && Math.abs(q.y - p.y) < 1.3 && p.x > q.x0 - 1.7 && p.x < q.x1 + 1.7) { q.f = FRZ; k = 1; S.ev.push({ k: 'freeze', x: (q.x0 + q.x1) / 2, y: q.y, w: q.x1 - q.x0 }); } });
+  S.ev.push({ k: 'power', p: i, hit: k, x: p.x, y: cy }); return !!k;
+}
+
+/* ── one step ── */
+function step(S) {
+  if (S.over) return; S.t += DT; var i, p, b, q, g, s;
+  for (i = 0; i < S.pools.length; i++) { q = S.pools[i]; if (q.f > 0) { q.f -= DT; if (q.f <= 0) { q.f = 0; S.ev.push({ k: 'thaw', x: (q.x0 + q.x1) / 2, y: q.y, w: q.x1 - q.x0 }); } } }
+  for (i = 0; i < S.ice.length; i++) if (S.ice[i].m) S.ice[i].m = Math.min(1, S.ice[i].m + DT);
+  for (i = 0; i < S.btn.length; i++) { b = S.btn[i]; s = onBtn(S.pl[0], b) || onBtn(S.pl[1], b) ? 1 : 0; for (q = 0; q < S.boxes.length; q++) if (onBtn(S.boxes[q], b)) s = 1; b.h = s ? .15 : Math.max(0, b.h - DT); s = b.h > 0 ? 1 : 0; if (s !== b.on) { b.on = s; S.ev.push({ k: 'btn', v: s, x: b.x + .5, y: b.y + 1 }); } }
+  for (i = 0; i < S.gates.length; i++) moveGate(S, S.gates[i]);
+  for (i = 0; i < S.boxes.length; i++) { b = S.boxes[i]; if (b.gr && b.vy === 0) { var wasG = 1; } b.vy = Math.min(14, b.vy + GR * DT); var hadG = b.gr; moveY(S, b, b.vy * DT); if (hadG && !b.gr) { var tx = Math.floor(b.x) + .5; if (free(S, b, tx, b.y)) { b.vis = b.x - tx; b.x = tx; } } if (!hadG && b.gr) S.ev.push({ k: 'boxland', x: b.x, y: b.y }); b.vis *= .85; }
+  for (i = 0; i < 2; i++) { p = S.pl[i]; if (S.nap === i && p.gr && !p.vx && !p.on && !p.dead && !p.wet) continue; stepPl(S, p); } // nap: only the solver sets it
+  for (i = 0; i < 2; i++) { p = S.pl[i]; q = S.doors[i]; s = !p.dead && p.gr && Math.abs(p.x - q.x) < .55 && Math.abs(p.y - q.y) < .3 ? 1 : 0; if (s && !q.on) S.ev.push({ k: 'door', p: i }); q.on = s; }
+  if (S.doors[0].on && S.doors[1].on) { S.winT += DT; if (S.winT > .45) { S.over = 1; S.ev.push({ k: 'win' }); } } else S.winT = 0;
+}
+function onBtn(o, b) { return !o.dead && Math.abs(o.x - b.x - .5) < .62 && o.y > b.y + .5 && o.y < b.y + 1.1; }
+function lit(S, id) { var a = 'ABCDE'.indexOf(id) >= 0 ? S.btn : 'lmnpq'.indexOf(id) >= 0 ? S.lev : S.tor, r = 0; for (var i = 0; i < a.length; i++) if (a[i].id === id && a[i].on) r = 1; return r; }
+function moveGate(S, g) {
+  var n = 0, i, on, d, np, ox = g.cx, oy = g.cy, nx, ny, o, list, ok = true, sv = []; for (i = 0; i < g.by.length; i++) n += lit(S, g.by[i]); on = g.all ? n === g.by.length : n > 0; if (g.inv) on = !on; on = on ? 1 : 0;
+  if (on !== g.on) { g.on = on; S.ev.push({ k: 'gate', v: on, x: g.cx + g.w / 2, y: g.cy + g.h / 2 }); }
+  if (g.p === on) { g.mv = 0; return; } d = Math.abs(g.dx) + Math.abs(g.dy); np = g.p + (on ? g.re ? 5 : 3 : g.re ? -10 : g.dy ? -7 : -3) * DT / d; /* doors slam and lifts drop, so nobody can outrun their own button */ np = Math.max(0, Math.min(1, np)); nx = g.x + g.dx * np; ny = g.y + g.dy * np;
+  if (g.re) { // a door that folds up into its frame
+    nx = g.h * (1 - np); list = S.boxes.concat(S.pl); if (!on) for (i = 0; i < list.length; i++) { o = list[i]; if (!o.dead && o.x + o.w / 2 - .02 > g.x && o.x - o.w / 2 + .02 < g.x + g.w && o.y - .02 > g.y && o.y - o.h + .02 < g.y + nx) { g.mv = 0; return; } }
+    g.ch = nx; g.p = np; g.mv = 1; return;
+  }
+  list = S.boxes.concat(S.pl); var ride = list.filter(function (o) { return !o.dead && Math.abs(o.y - oy) < .07 && o.x + o.w / 2 - .03 > ox && o.x - o.w / 2 + .03 < ox + g.w && (o.vy || 0) >= -.01; });
+  g.cx = nx; g.cy = ny; g.p = np;
+  for (i = 0; i < list.length && ok; i++) { o = list[i]; if (o.dead) continue; sv.push([o, o.x, o.y]); if (ride.indexOf(o) >= 0) { o.y = ny; o.x += nx - ox; if (!free(S, o, o.x, o.y)) ok = false; } else if (o.x + o.w / 2 - .02 > nx && o.x - o.w / 2 + .02 < nx + g.w && o.y - .02 > ny && o.y - o.h + .02 < ny + g.h) ok = false; }
+  g.mv = 1; if (!ok) { sv.forEach(function (v) { v[0].x = v[1]; v[0].y = v[2]; }); g.cx = ox; g.cy = oy; g.p = d ? (g.dx ? (ox - g.x) / g.dx : (oy - g.y) / g.dy) : 0; g.mv = 0; }
+}
+function stepPl(S, p) {
+  var i, q, c, ty; p.vis *= .8; if (p.at > 0) p.at -= DT; if (p.cd > 0) p.cd -= DT;
+  if (p.dead) { p.dead -= DT; if (p.dead <= 0) { p.dead = 0; p.x = p.sx; p.y = p.sy; p.vx = p.vy = 0; p.gr = 1; p.vis = 0; S.ev.push({ k: 'back', p: p.c, x: p.x, y: p.y }); } return; }
+  var tv = p.d * SPD, a = (p.gr ? 62 : 40) * DT; if (p.d) p.face = p.d; p.vx += Math.max(-a, Math.min(a, tv - p.vx));
+  p.coy = p.gr ? .1 : Math.max(0, p.coy - DT); p.buf = Math.max(0, p.buf - DT);
+  if (p.buf > 0 && p.coy > 0) { p.vy = -VJ; p.gr = 0; p.coy = p.buf = 0; p.cut = 0; p.sq = -.25; S.ev.push({ k: 'jump', p: p.c, x: p.x, y: p.y }); }
+  var x0 = p.x, h = moveX(S, p, p.vx * DT); p.push = h === 2; if (h === 1) p.vx = 0;
+  p.vy = Math.min(15, p.vy + GR * DT); var was = p.gr, v = p.vy; if (p.vy < 0 || !p.gr) { moveY(S, p, p.vy * DT); if (p.gr && !was) { p.sq = Math.min(.3, v * .03); S.ev.push({ k: 'land', p: p.c, x: p.x, y: p.y, v: v }); } } else { p.vy = 0; moveY(S, p, .001); }
+  p.sq *= .86; if (p.x < 1.3) p.x = 1.3; if (p.x > W - 1.3) p.x = W - 1.3;
+  for (i = 0; i < S.lev.length; i++) { q = S.lev[i]; c = q.x + .5; if (p.y > q.y + .25 && p.y < q.y + 1.2) { ty = x0 < c && p.x >= c ? 1 : x0 > c && p.x <= c ? 0 : -1; if (ty >= 0 && ty !== q.on) { q.on = ty; S.ev.push({ k: 'lever', v: ty, x: c, y: q.y + 1 }); } } }
+  for (i = 0; i < S.gems.length; i++) { q = S.gems[i]; if (!q.got && q.c === p.c && Math.abs(q.x - p.x) < .7 && Math.abs(q.y - p.y + .43) < .85) { q.got = 1; S.ev.push({ k: 'gem', p: p.c, x: q.x, y: q.y }); } }
+  c = S.pool[Math.floor(p.y + .02) * W + Math.floor(p.x)]; p.wet = 0;
+  if (c && !(c.f > 0) && p.gr && p.y > c.y + .15) { p.wet = 1; if (c.k === 'M' || c.k === 'L' && p.c === 1 || c.k === 'W' && p.c === 0) { kill(S, p, c.k); return; } }
+  if (p.gr && !p.on && stat(S, p.x - .32, p.y) && stat(S, p.x + .32, p.y)) { p.st += DT; if (p.st > .1) { p.sx = p.x; p.sy = p.y; } } else p.st = 0;
+}
+function stat(S, x, y) { var c = S.map[Math.floor(y + .05)] && S.map[Math.floor(y + .05)][Math.floor(x)]; return c === '#' || c === '-'; }
+function kill(S, p, k) { p.dead = .9; S.falls++; p.st = 0; p.d = 0; S.ev.push({ k: 'die', p: p.c, x: p.x, y: p.y, v: k }); }
+function gemsGot(S) { return S.gems.reduce(function (n, g) { return n + g.got; }, 0); }
+function stars(S) { return 1 + (gemsGot(S) === S.gems.length ? 1 : 0) + (S.t <= S.L.par ? 1 : 0); }
+root.DUE = { DT: DT, W: W, H: H, FRZ: FRZ, POOL: POOL, create: create, step: step, input: input, power: power, stars: stars, gemsGot: gemsGot, iceAt: iceAt, lit: lit };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* DuoNest renderer — everything is drawn in code. A picture named in ARTLIST replaces the drawing of the same name. */
+(function (root) {
+'use strict';
+var E = root.DUE, W = E.W, H = E.H, TAU = Math.PI * 2, ART = [], pics = {};
+ART.forEach(function (n) { var im = new Image(); im.onload = function () { pics[n] = im; }; im.src = 'art/' + n + '.webp'; });
+function pic(g, n, s, cy) { var im = pics[n]; if (!im) return false; var k = s / Math.max(im.width, im.height); g.drawImage(im, -im.width * k / 2, (cy || 0) - im.height * k / 2, im.width * k, im.height * k); return true; }
+var PAL = [
+  { back: '#1d1a33', back2: '#151226', line: '#262245', st: '#5a5488', st2: '#474272', dk: '#2f2b52', top: '#8f88c9', trim: '#c9c2ff' }, // violet tower
+  { back: '#10262d', back2: '#0b1b21', line: '#17343d', st: '#3f6f76', st2: '#315a61', dk: '#1d3b42', top: '#74b3ae', trim: '#b9efe2' }  // teal tower
+];
+var LINK = [['#ffce54', '#a86f12', '#fff0b8'], ['#ff74b8', '#a81f66', '#ffd9ec']];
+function rnd(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function el(g, x, y, a, b, r) { g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, TAU); }
+function lg(g, y0, y1, a, b) { var q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; }
+
+/* ── characters: origin at the feet, one tile = 1 ── */
+function zik(g, o) { // Zik: a round little fire salamander with a glowing curled tail
+  var run = o.run, b = Math.sin(o.t * 18) * run, br = Math.sin(o.t * 3) * .012, OL = '#5a1608';
+  g.lineJoin = g.lineCap = 'round';
+  // tail
+  var tw = Math.sin(o.t * 5) * .05; g.strokeStyle = OL; g.lineWidth = .2; g.beginPath(); g.moveTo(-.12, -.16); g.bezierCurveTo(-.42, -.06, -.56, -.3 + tw, -.42, -.46 + tw); g.stroke(); g.strokeStyle = '#f2601d'; g.lineWidth = .13; g.stroke();
+  g.fillStyle = 'rgba(255,190,60,.35)'; el(g, -.41, -.52 + tw, .17, .19); g.fill(); g.fillStyle = '#ffd34a'; g.beginPath(); g.moveTo(-.5, -.47 + tw); g.quadraticCurveTo(-.53, -.62 + tw, -.4, -.74 + tw + Math.sin(o.t * 13) * .03); g.quadraticCurveTo(-.28, -.6 + tw, -.33, -.46 + tw); g.closePath(); g.fill(); g.fillStyle = '#fff3b0'; el(g, -.41, -.52 + tw, .045, .07); g.fill();
+  // feet
+  g.fillStyle = '#c23c0c'; g.strokeStyle = OL; g.lineWidth = .035; el(g, -.13 + b * .1, -.05 - Math.max(0, b) * .08, .11, .06); g.fill(); g.stroke(); el(g, .13 - b * .1, -.05 - Math.max(0, -b) * .08, .11, .06); g.fill(); g.stroke();
+  // body
+  g.fillStyle = lg(g, -.5, 0, '#ff7a2a', '#e04a10'); el(g, 0, -.22 + br, .23, .2); g.fill(); g.stroke(); g.fillStyle = '#ffd9a0'; el(g, .05, -.2 + br, .13, .145); g.fill();
+  // arm
+  g.strokeStyle = OL; g.lineWidth = .12; g.beginPath(); g.moveTo(.1, -.3); g.lineTo(.22 + (o.cast ? .14 : -b * .05), o.cast ? -.4 : -.2); g.stroke(); g.strokeStyle = '#ff7a2a'; g.lineWidth = .07; g.stroke();
+  // head
+  g.save(); g.translate(.03, -.58 + br * 2 - Math.abs(b) * .02); g.rotate(o.tilt || 0); g.strokeStyle = OL; g.lineWidth = .04;
+  g.fillStyle = '#ffb02e'; [[-.24, -.15, -.75], [-.1, -.25, -.3], [.07, -.26, .15]].forEach(function (q) { g.save(); g.translate(q[0], q[1]); g.rotate(q[2]); g.beginPath(); g.moveTo(-.085, .07); g.quadraticCurveTo(-.06, -.08, .02, -.17); g.quadraticCurveTo(.09, -.06, .085, .07); g.closePath(); g.fill(); g.stroke(); g.restore(); }); // crest
+  g.fillStyle = lg(g, -.28, .24, '#ff8f3a', '#ee5715'); el(g, 0, 0, .32, .275); g.fill(); g.stroke();
+  g.fillStyle = '#ffc93a'; el(g, -.2, -.07, .055, .045); g.fill(); el(g, -.24, .05, .032, .028); g.fill(); el(g, -.1, -.19, .05, .032); g.fill();
+  g.save(); el(g, 0, 0, .3, .255); g.clip(); g.fillStyle = '#ffcf8a'; el(g, .06, .25, .3, .14); g.fill(); g.restore(); g.fillStyle = OL; el(g, .075, .075, .011, .014); g.fill(); el(g, .125, .075, .011, .014); g.fill(); eyes(g, o, '#3a0d04'); g.strokeStyle = OL; g.lineWidth = .028; g.beginPath(); if (o.air) { el(g, .1, .155, .07, .045); g.fillStyle = '#7a1c0c'; g.fill(); } else { g.moveTo(-.07, .11); g.quadraticCurveTo(.09, .215, .25, .1); g.stroke(); }
+  g.restore();
+}
+function flake(g, o) { // Flake: a snow hare with icicle ears and a scarf
+  var run = o.run, b = Math.sin(o.t * 18) * run, br = Math.sin(o.t * 3 + 1) * .012, OL = '#123a63';
+  g.lineJoin = g.lineCap = 'round'; g.strokeStyle = OL; g.lineWidth = .035;
+  g.fillStyle = '#fff'; el(g, -.25, -.2, .09, .085); g.fill(); g.stroke();
+  g.fillStyle = '#cfeaff'; el(g, -.12 + b * .1, -.05 - Math.max(0, b) * .08, .12, .06); g.fill(); g.stroke(); el(g, .13 - b * .1, -.05 - Math.max(0, -b) * .08, .12, .06); g.fill(); g.stroke();
+  g.fillStyle = lg(g, -.5, 0, '#f4fbff', '#a9d8f7'); el(g, 0, -.22 + br, .22, .2); g.fill(); g.stroke();
+  g.strokeStyle = OL; g.lineWidth = .12; g.beginPath(); g.moveTo(.1, -.3); g.lineTo(.22 + (o.cast ? .14 : -b * .05), o.cast ? -.4 : -.2); g.stroke(); g.strokeStyle = '#eaf7ff'; g.lineWidth = .07; g.stroke();
+  // ears (behind the head)
+  g.save(); g.translate(.03, -.57 + br * 2 - Math.abs(b) * .02); g.rotate(o.tilt || 0); var ea = (o.air ? .25 : 0) + Math.sin(o.t * 2.3) * .04 - b * .05; g.strokeStyle = OL; g.lineWidth = .035;
+  [[-.13, -.3 - ea], [.08, .02 - ea * .8]].forEach(function (q) { g.save(); g.translate(q[0], -.16); g.rotate(q[1]); g.fillStyle = lg(g, -.42, 0, '#4cc3ff', '#f4fbff'); g.beginPath(); g.moveTo(-.075, .04); g.quadraticCurveTo(-.11, -.24, 0, -.42); g.quadraticCurveTo(.11, -.24, .075, .04); g.closePath(); g.fill(); g.stroke(); g.fillStyle = 'rgba(120,190,255,.55)'; el(g, 0, -.13, .03, .11); g.fill(); g.restore(); });
+  g.fillStyle = lg(g, -.26, .24, '#ffffff', '#bfe4fb'); el(g, 0, 0, .3, .26); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,140,170,.5)'; el(g, .2, .1, .05, .035); g.fill(); el(g, -.07, .1, .05, .035); g.fill(); eyes(g, o, '#0c2f57');
+  g.fillStyle = '#ff7f9f'; el(g, .1, .075, .032, .024); g.fill(); g.strokeStyle = OL; g.lineWidth = .026; g.beginPath(); if (o.air) { el(g, .1, .15, .035, .04); g.fillStyle = '#6a2944'; g.fill(); } else { g.arc(.065, .105, .036, .1, 2.8); g.stroke(); g.beginPath(); g.arc(.137, .105, .036, .3, 3.0); g.stroke(); }
+  g.restore();
+  // scarf
+  g.fillStyle = '#2f7de0'; g.strokeStyle = OL; g.lineWidth = .03; rr(g, -.2, -.385 + br, .42, .095, .045); g.fill(); g.stroke(); g.save(); g.translate(-.17, -.33); g.rotate(.5 + run * .7 + Math.sin(o.t * 6) * .12); rr(g, -.05, 0, .1, .22, .03); g.fill(); g.stroke(); g.restore();
+}
+function eyes(g, o, c) {
+  var bl = o.blink ? .12 : 1; [[-.03], [.18]].forEach(function (q) { g.fillStyle = '#fff'; el(g, q[0], -.03, .075, .095 * bl); g.fill(); g.lineWidth = .02; g.stroke(); if (bl < 1) return; g.fillStyle = c; el(g, q[0] + .02, -.02, .045, .062); g.fill(); g.fillStyle = '#fff'; el(g, q[0] + .035, -.045, .018, .02); g.fill(); });
+}
+var CH = [zik, flake];
+function hero(g, c, o) { if (!pic(g, (c ? 'flake' : 'zik') + (o.air ? '-jump' : o.run > .3 ? (Math.sin(o.t * 18) > 0 ? '-run1' : '-run2') : '-idle'), 1.15, -.5)) CH[c](g, o); }
+
+/* ── things ── */
+function gem(g, c, t) {
+  if (pic(g, c ? 'gem-ice' : 'gem-fire', .7)) return; var A = c ? ['#e3f8ff', '#5cc8ff', '#1d79d6', '#0b3d7a'] : ['#ffe9d6', '#ff7a4a', '#dc2a1c', '#6d0d0d']; g.lineJoin = 'round';
+  if (c) { g.fillStyle = A[1]; g.beginPath(); for (var i = 0; i < 6; i++) { var a = i * TAU / 6 - Math.PI / 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * .24, Math.sin(a) * .28); } g.closePath(); g.fill(); g.fillStyle = A[2]; g.beginPath(); g.moveTo(0, 0); g.lineTo(.21, .14); g.lineTo(0, .28); g.lineTo(-.21, .14); g.closePath(); g.fill(); g.fillStyle = A[0]; g.beginPath(); g.moveTo(0, 0); g.lineTo(-.21, -.14); g.lineTo(0, -.28); g.closePath(); g.fill(); }
+  else { g.fillStyle = A[1]; g.beginPath(); g.moveTo(0, -.3); g.quadraticCurveTo(.26, .0, .2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.quadraticCurveTo(-.26, 0, 0, -.3); g.fill(); g.fillStyle = A[2]; g.beginPath(); g.moveTo(.0, -.05); g.lineTo(.2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.closePath(); g.fill(); g.fillStyle = A[0]; g.beginPath(); g.moveTo(0, -.05); g.lineTo(-.17, .06); g.quadraticCurveTo(-.12, -.12, 0, -.26); g.closePath(); g.fill(); }
+  g.strokeStyle = A[3]; g.lineWidth = .035; g.beginPath(); if (c) { for (i = 0; i < 6; i++) { a = i * TAU / 6 - Math.PI / 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * .24, Math.sin(a) * .28); } } else { g.moveTo(0, -.3); g.quadraticCurveTo(.26, .0, .2, .16); g.quadraticCurveTo(0, .38, -.2, .16); g.quadraticCurveTo(-.26, 0, 0, -.3); } g.closePath(); g.stroke();
+  var s = (t * .7) % 1; if (s < .25) { g.fillStyle = 'rgba(255,255,255,' + (1 - s * 4) + ')'; star(g, -.1, -.12, .13 * (1 - s * 2)); }
+}
+function star(g, x, y, r) { g.beginPath(); for (var i = 0; i < 8; i++) { var a = i * TAU / 8, q = i % 2 ? r * .25 : r; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); }
+function door(g, c, on, t) { // origin: middle of the floor line
+  if (pic(g, (c ? 'door-ice' : 'door-fire'), 1.7, -.75)) return; var A = c ? ['#bfe9ff', '#2b8fe0', '#0c2c55'] : ['#ffd9a0', '#f0641e', '#4a1408'];
+  g.fillStyle = '#17142a'; rr(g, -.62, -1.62, 1.24, 1.62, .3); g.fill(); g.fillStyle = lg(g, -1.6, 0, A[1], A[2]); rr(g, -.56, -1.56, 1.12, 1.56, .26); g.fill(); g.fillStyle = '#0c0a18'; rr(g, -.42, -1.42, .84, 1.42, .2); g.fill();
+  if (on > 0) { g.fillStyle = A[0]; g.globalAlpha = on * (.75 + Math.sin(t * 6) * .1); rr(g, -.42, -1.42, .84, 1.42, .2); g.fill(); g.globalAlpha = 1; }
+  g.fillStyle = lg(g, -1.4, 0, '#4b4470', '#2c274a'); g.save(); rr(g, -.42, -1.42, .84, 1.42, .2); g.clip(); g.fillRect(-.42 - on * .4, -1.42, .41, 1.42); g.fillRect(.01 + on * .4, -1.42, .41, 1.42); g.restore();
+  g.globalAlpha = 1 - on * .8; g.fillStyle = A[1]; if (c) { g.strokeStyle = A[0]; g.lineWidth = .06; g.lineCap = 'round'; for (var i = 0; i < 3; i++) { var a = i * Math.PI / 3; g.beginPath(); g.moveTo(-Math.cos(a) * .19, -.8 - Math.sin(a) * .19); g.lineTo(Math.cos(a) * .19, -.8 + Math.sin(a) * .19); g.stroke(); } } else { g.fillStyle = '#ffb347'; g.beginPath(); g.moveTo(0, -1.08); g.quadraticCurveTo(.26, -.78, .15, -.62); g.quadraticCurveTo(0, -.5, -.15, -.62); g.quadraticCurveTo(-.22, -.76, -.08, -.86); g.quadraticCurveTo(-.02, -.94, 0, -1.08); g.fill(); } g.globalAlpha = 1;
+}
+function crate(g) { if (pic(g, 'crate', 1)) return; g.fillStyle = '#3a2313'; rr(g, -.48, -.48, .96, .96, .08); g.fill(); g.fillStyle = lg(g, -.4, .4, '#c98f4e', '#9a6430'); g.fillRect(-.4, -.4, .8, .8); g.strokeStyle = '#6d431d'; g.lineWidth = .04; g.beginPath(); g.moveTo(-.4, -.13); g.lineTo(.4, -.13); g.moveTo(-.4, .14); g.lineTo(.4, .14); g.stroke(); g.strokeStyle = '#7d4d22'; g.lineWidth = .13; g.beginPath(); g.moveTo(-.34, .34); g.lineTo(.34, -.34); g.stroke(); g.strokeStyle = '#e2ad68'; g.lineWidth = .05; g.beginPath(); g.moveTo(-.33, .3); g.lineTo(.3, -.33); g.stroke(); g.fillStyle = '#ffd98a'; [[-.4, -.4], [.4, -.4], [-.4, .4], [.4, .4]].forEach(function (p) { el(g, p[0] * .97, p[1] * .97, .05, .05); g.fill(); }); }
+function ice(g, m) { if (m >= .35) return; g.globalAlpha = 1 - m * 2.8; if (!pic(g, 'ice', 1)) { g.fillStyle = lg(g, -.5, .5, '#d8f5ff', '#6fc4ee'); g.fillRect(-.5, -.5, 1, 1); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = .06; g.strokeRect(-.46, -.46, .92, .92); g.strokeStyle = 'rgba(255,255,255,.65)'; g.lineWidth = .05; g.beginPath(); g.moveTo(-.3, .1); g.lineTo(.05, -.3); g.moveTo(-.15, .28); g.lineTo(.32, -.22); g.stroke(); g.strokeStyle = 'rgba(30,110,170,.45)'; g.beginPath(); g.moveTo(.1, .4); g.lineTo(.2, .15); g.lineTo(.38, .1); g.stroke(); } g.globalAlpha = 1; }
+function flame(g, x, y, s, t, sd) { var w = Math.sin(t * 11 + sd) * .06, h = 1 + Math.sin(t * 17 + sd * 2) * .12; g.fillStyle = '#ff6a1a'; tear(g, x, y, s, h, w); g.fillStyle = '#ffc23a'; tear(g, x, y, s * .65, h * .95, w); g.fillStyle = '#fff4c0'; tear(g, x, y, s * .32, h * .9, w); }
+function tear(g, x, y, s, h, w) { g.beginPath(); g.moveTo(x + w * s * 3, y - s * 1.7 * h); g.quadraticCurveTo(x + s * .75, y - s * .5, x + s * .45, y - s * .1); g.quadraticCurveTo(x, y + s * .3, x - s * .45, y - s * .1); g.quadraticCurveTo(x - s * .75, y - s * .5, x + w * s * 3, y - s * 1.7 * h); g.fill(); }
+
+/* ── the fixed part of a level, painted once ── */
+function solid(S, x, y) { if (x < 0 || y < 0 || x >= W || y >= H) return true; var c = S.map[y][x]; return c === '#'; }
+function paint(V, S, T) {
+  var c = document.createElement('canvas'), g, x, y, P = V.pal, n = S.n || 1; c.width = Math.ceil(W * T); c.height = Math.ceil(H * T); g = c.getContext('2d'); g.scale(T, T);
+  g.fillStyle = lg(g, 0, H, P.back, P.back2); g.fillRect(0, 0, W, H);
+  for (y = 0; y < H * 2; y++) for (x = -1; x < W; x++) { var ox = x + (y % 2 ? .5 : 0), q = rnd(x + n * 9, y); g.fillStyle = q > .82 ? 'rgba(255,255,255,.035)' : q < .15 ? 'rgba(0,0,0,.14)' : 'rgba(0,0,0,0)'; g.fillRect(ox + .03, y * .5 + .03, .94, .44); g.strokeStyle = P.line; g.lineWidth = .03; g.strokeRect(ox, y * .5, 1, .5); }
+  // big clockwork behind the wall
+  [[4 + n % 5 * 3.6, 3.2, 1.7], [18 - n % 4 * 3, 7.4, 1.5], [7 + n % 3 * 5, 11, 1.3]].forEach(function (k, i) { g.save(); g.translate(k[0], k[1]); g.globalAlpha = .16; g.strokeStyle = P.trim; g.lineWidth = .22; el(g, 0, 0, k[2] * .72, k[2] * .72); g.stroke(); g.fillStyle = P.trim; for (var a = 0; a < 10; a++) { g.save(); g.rotate(a * TAU / 10 + i); g.fillRect(-.16, -k[2], .32, .34); if (a % 2) g.fillRect(-.06, -k[2] * .7, .12, k[2] * .6); g.restore(); } el(g, 0, 0, .3, .3); g.fill(); g.restore(); });
+  // arched windows with a night sky
+  [[5, 1.2], [14.5, 1.2]].forEach(function (k) { if (S.map[2][Math.floor(k[0])] === '#') return; g.save(); g.translate(k[0] + 1, k[1]); g.globalAlpha = .5; g.fillStyle = lg(g, 0, 2, '#2e4a8a', '#5a4a94'); g.beginPath(); g.moveTo(-.55, 1.9); g.lineTo(-.55, .55); g.arc(0, .55, .55, Math.PI, 0); g.lineTo(.55, 1.9); g.closePath(); g.fill(); g.strokeStyle = P.dk; g.lineWidth = .14; g.stroke(); g.fillStyle = '#fff'; for (var i = 0; i < 6; i++) el(g, rnd(i, n) * .8 - .4, .3 + rnd(n, i) * 1.2, .03, .03), g.fill(); g.restore(); });
+  // soft shadow under ledges
+  for (y = 0; y < H - 1; y++) for (x = 0; x < W; x++) if (solid(S, x, y) && !solid(S, x, y + 1)) { g.fillStyle = lg(g, y + 1, y + 1.8, 'rgba(0,0,0,.4)', 'rgba(0,0,0,0)'); g.fillRect(x, y + 1, 1, .8); }
+  for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var k = S.map[y][x];
+    if (k === '#') brick(g, x, y, P, n);
+    else if (k === '/' || k === '\\') { g.save(); g.beginPath(); if (k === '/') { g.moveTo(x, y + 1); g.lineTo(x + 1, y); g.lineTo(x + 1, y + 1.01); } else { g.moveTo(x, y); g.lineTo(x + 1, y + 1); g.lineTo(x, y + 1.01); } g.closePath(); g.clip(); brick(g, x, y, P, n); g.restore(); g.strokeStyle = P.top; g.lineWidth = .14; g.lineCap = 'butt'; g.beginPath(); if (k === '/') { g.moveTo(x, y + 1.03); g.lineTo(x + 1, y + .06); } else { g.moveTo(x, y + .06); g.lineTo(x + 1, y + 1.03); } g.stroke(); }
+    else if (k === '-') { g.fillStyle = '#2b1a0d'; rr(g, x - .01, y, 1.02, .27, .05); g.fill(); g.fillStyle = lg(g, y, y + .2, '#d79a55', '#94602c'); g.fillRect(x + (S.map[y][x - 1] === '-' ? 0 : .05), y + .04, S.map[y][x + 1] === '-' ? 1 : .92, .16); g.fillStyle = '#6d431d'; g.fillRect(x + .48, y + .04, .03, .16); if (solid(S, x - 1, y) || solid(S, x + 1, y)) { var s = solid(S, x - 1, y) ? 1 : -1, bx = s > 0 ? x : x + 1; g.strokeStyle = '#6d431d'; g.lineWidth = .1; g.beginPath(); g.moveTo(bx, y + .75); g.lineTo(bx + s * .55, y + .25); g.stroke(); } }
+    else if ('LWM'.indexOf(k) >= 0 && k !== ' ') { g.fillStyle = P.dk; g.fillRect(x, y, 1, 1); if (!solid(S, x, y + 1) && y < H - 1) { g.fillStyle = P.st2; g.fillRect(x, y + .8, 1, .2); } }
+  }
+  // lit top edges
+  for (y = 1; y < H; y++) for (x = 0; x < W; x++) if (S.map[y][x] === '#' && !solid(S, x, y - 1) && '/\\'.indexOf(S.map[y - 1][x]) < 0) { g.fillStyle = P.top; g.fillRect(x, y, 1, .13); g.fillStyle = P.trim; g.fillRect(x, y, 1, .045); if (rnd(x, y + n) > .6) { g.fillStyle = P.top; var q2 = rnd(y, x); g.fillRect(x + q2 * .7, y + .1, .12, .1 + q2 * .14); } }
+  return c;
+}
+function brick(g, x, y, P, n) {
+  var q = rnd(x * 3 + n, y * 7); g.fillStyle = P.dk; g.fillRect(x, y, 1.01, 1.01); g.fillStyle = q > .5 ? P.st : P.st2; g.fillRect(x + .03, y + .03, q > .5 ? .94 : .44, .44); if (q <= .5) { g.fillStyle = P.st; g.fillRect(x + .53, y + .03, .44, .44); } g.fillStyle = q > .3 ? P.st2 : P.st; g.fillRect(x + .03, y + .53, .28, .44); g.fillStyle = P.st; g.fillRect(x + .37, y + .53, .6, .44);
+  g.fillStyle = 'rgba(255,255,255,.09)'; g.fillRect(x + .03, y + .03, .94, .06); g.fillRect(x + .37, y + .53, .6, .05); g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(x + .03, y + .41, .94, .06); g.fillRect(x + .03, y + .91, .94, .06);
+}
+
+/* ── liquids ── */
+var LQ = { L: ['#ffd257', '#ff7a1a', '#c22a0a'], W: ['#bdf0ff', '#3aa8ee', '#1559b0'], M: ['#e2ff8a', '#7cc92a', '#3b7a14'] };
+function liquid(g, q, t) {
+  var A = LQ[q.k], y = q.y + E.POOL - .06, x, fz = q.f > 0 ? Math.min(1, (E.FRZ - q.f) * 5) : 0; g.beginPath(); g.moveTo(q.x0, q.y + .82); for (x = q.x0; x <= q.x1 + .001; x += .25) g.lineTo(x, y + Math.sin(x * 2.6 + t * (q.k === 'L' ? 1.6 : 3)) * .05 * (1 - fz)); g.lineTo(q.x1, q.y + .82); g.closePath(); g.fillStyle = lg(g, y, q.y + .85, A[1], A[2]); g.fill();
+  g.strokeStyle = A[0]; g.lineWidth = .07; g.beginPath(); for (x = q.x0; x <= q.x1 + .001; x += .25) g[x === q.x0 ? 'moveTo' : 'lineTo'](x, y + Math.sin(x * 2.6 + t * (q.k === 'L' ? 1.6 : 3)) * .05 * (1 - fz)); g.stroke();
+  for (var i = 0; i < (q.x1 - q.x0); i++) { var p = (t * (q.k === 'W' ? .5 : .35) + rnd(i, q.x0)) % 1, bx = q.x0 + .2 + (i + rnd(q.y, i) * .6) * .95; if (bx > q.x1 - .1) continue; g.globalAlpha = (1 - p) * .8; g.fillStyle = A[0]; el(g, bx, q.y + .75 - p * .42, .05 + p * .03, .05 + p * .03); g.fill(); } g.globalAlpha = 1;
+  if (fz) { var warn = q.f < 2 && Math.sin(t * 22) > 0, h = E.POOL + .1; g.globalAlpha = fz; g.fillStyle = lg(g, q.y, q.y + h, warn ? '#ffffff' : '#e8fbff', '#8fd6f7'); g.fillRect(q.x0, q.y, q.x1 - q.x0, h); g.strokeStyle = '#fff'; g.lineWidth = .06; g.beginPath(); g.moveTo(q.x0, q.y + .03); g.lineTo(q.x1, q.y + .03); g.stroke(); g.strokeStyle = 'rgba(40,120,180,' + (q.f < 3 ? .8 : .35) + ')'; g.lineWidth = .035; g.beginPath(); for (i = q.x0; i < q.x1; i++) { g.moveTo(i + .2, q.y + .06); g.lineTo(i + .38, q.y + .2); g.lineTo(i + .3, q.y + .34); if (q.f < 3) { g.moveTo(i + .7, q.y + .06); g.lineTo(i + .58, q.y + .3); } } g.stroke(); g.globalAlpha = 1; }
+}
+
+/* ── glow sprites ── */
+var GL = {}; function glow(g, x, y, r, col, a) { var s = GL[col]; if (!s) { s = GL[col] = document.createElement('canvas'); s.width = s.height = 64; var c = s.getContext('2d'), q = c.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); } g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+
+function make() { return { pal: PAL[0], ps: [], shake: 0, rings: [], lv: {}, dr: [0, 0], maxD: 2.5, box: null, blink: 2, tm: 0 }; }
+function part(V, x, y, n, col, o) { o = o || {}; for (var i = 0; i < n; i++) { var a = Math.random() * TAU, s = (o.s || 3) * (.4 + Math.random() * .6); V.ps.push({ x: x + (Math.random() - .5) * (o.w || .3), y: y + (Math.random() - .5) * (o.h || .2), vx: Math.cos(a) * s * (o.fx == null ? 1 : o.fx), vy: Math.sin(a) * s - (o.up || 0), l: 1, d: 1 / ((o.l || .6) * (.7 + Math.random() * .6)), r: (o.r || .08) * (.6 + Math.random() * .8), c: col[i % col.length], g: o.g == null ? 9 : o.g }); } if (V.ps.length > 260) V.ps.splice(0, V.ps.length - 260); }
+var FC = ['#ffd257', '#ff8a2a', '#ff5a1a', '#fff0b0'], IC = ['#ffffff', '#bdeeff', '#6fc8ff', '#e8fbff'];
+function onEvents(V, S, ev) {
+  ev.forEach(function (e) { var c = e.p ? IC : FC;
+    if (e.k === 'gem') { part(V, e.x, e.y, 14, c, { s: 4, g: 3 }); V.rings.push({ x: e.x, y: e.y, l: 1, c: c[1], r: 1.1 }); }
+    else if (e.k === 'power') { V.rings.push({ x: e.x, y: e.y, l: 1, c: c[1], r: 2.1 }); part(V, e.x, e.y, 22, c, { s: 5.5, g: 0, l: .4 }); }
+    else if (e.k === 'melt') { part(V, e.x, e.y, 10, ['#dff6ff', '#9ad9f7', '#fff'], { s: 2, up: 1.5, g: -2, l: .8, r: .12, w: 1, h: 1 }); }
+    else if (e.k === 'freeze' || e.k === 'thaw') part(V, e.x, e.y + .1, Math.min(50, e.w * 6), IC, { s: 2, up: 1.5, w: e.w, g: 5 });
+    else if (e.k === 'torch') { part(V, e.x, e.y, 20, FC, { s: 3, up: 2, g: -1 }); }
+    else if (e.k === 'land' && e.v > 6) part(V, e.x, e.y, 6, ['rgba(220,215,255,.7)'], { s: 2, h: .05, w: .5, g: 1, l: .35, r: .07 });
+    else if (e.k === 'jump') part(V, e.x, e.y, 4, ['rgba(220,215,255,.6)'], { s: 1.4, g: 1, l: .3, r: .06 });
+    else if (e.k === 'boxland') { part(V, e.x, e.y, 12, ['#c98f4e', '#8a5a2a'], { s: 2.5, w: .9 }); V.shake = .15; }
+    else if (e.k === 'die') { part(V, e.x, e.y - .4, 34, e.v === 'W' ? ['#fff', '#bdeeff', '#9aa'] : e.v === 'M' ? ['#c8ff6a', '#7cc92a'] : ['#fff', '#ffb347', '#bbb'], { s: 4, up: 3, l: .9, g: 4, r: .11 }); V.shake = .25; }
+    else if (e.k === 'back') { V.rings.push({ x: e.x, y: e.y - .4, l: 1, c: c[1], r: 1.3 }); part(V, e.x, e.y - .4, 14, c, { s: 2.5, g: 0 }); }
+    else if (e.k === 'lever' || e.k === 'btn' && e.v) part(V, e.x, e.y - .1, 6, ['#ffe9a8'], { s: 2, g: 4, l: .35, r: .05 });
+    else if (e.k === 'door') part(V, S.doors[e.p].x, S.doors[e.p].y - .8, 16, c, { s: 2, up: 1, g: -1 });
+    else if (e.k === 'win') { [0, 1].forEach(function (i) { part(V, S.doors[i].x, S.doors[i].y - .8, 50, FC.concat(IC), { s: 7, up: 4, l: 1.4 }); }); }
+  });
+}
+function linkOf(S, id) { for (var i = 0; i < S.gates.length; i++) if (S.gates[i].by.indexOf(id) >= 0) return LINK[S.gates[i].c]; return LINK[0]; }
+
+/* ── one frame ── */
+function draw(cv, V, S, t, dt, o) {
+  o = o || {}; var r = cv.getBoundingClientRect(), z = Math.min(V.maxD, window.devicePixelRatio || 1), w = Math.round(r.width), h = Math.round(r.height), g = cv.getContext('2d'), i, q, a; if (!w || !h) return; if (cv.width !== Math.round(w * z) || cv.height !== Math.round(h * z)) { cv.width = Math.round(w * z); cv.height = Math.round(h * z); }
+  var b = V.box || { x: 0, y: 0, w: w, h: h }, T = Math.min(b.w / (W - 1), b.h / (H - 1)), Tz = Math.max(4, Math.round(T * z * 100) / 100), ox = (b.x + b.w / 2) * z - W * Tz / 2, oy = (b.y + b.h / 2) * z - H * Tz / 2; V.pal = PAL[S.n > 5 ? 1 : 0];
+  if (V.bgS !== S || V.bgT !== Tz) { V.bg = paint(V, S, Tz); V.bgS = S; V.bgT = Tz; }
+  V.T = T; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = V.pal.back2; g.fillRect(0, 0, cv.width, cv.height);
+  if (V.shake > 0 && !V.calm) { V.shake -= dt; ox += (Math.random() - .5) * V.shake * Tz * .7; oy += (Math.random() - .5) * V.shake * Tz * .7; } else V.shake = 0;
+  g.save(); if (!o.full) { g.beginPath(); g.rect(ox + Tz * .5, oy + Tz * .5, (W - 1) * Tz, (H - 1) * Tz); g.clip(); } g.drawImage(V.bg, ox, oy); g.setTransform(Tz, 0, 0, Tz, ox, oy); g.lineJoin = g.lineCap = 'round';
+  // doors
+  for (i = 0; i < 2; i++) { q = S.doors[i]; V.dr[i] += ((q.on ? 1 : 0) - V.dr[i]) * Math.min(1, dt * 9); g.save(); g.translate(q.x, q.y); door(g, i, V.dr[i], t); g.restore(); if (V.dr[i] > .05) glow(g, q.x, q.y - .8, 2, i ? '#4cc3ff' : '#ff8a2a', V.dr[i] * .5); }
+  // torches
+  S.tor.forEach(function (q) { var c = linkOf(S, q.id); g.save(); g.translate(q.x + .5, q.y + 1); if (!pic(g, q.on ? 'torch-on' : 'torch-off', 1.3, -.6)) { g.fillStyle = '#2a1c10'; g.fillRect(-.07, -.55, .14, .55); g.fillStyle = '#7a5428'; g.fillRect(-.04, -.55, .06, .55); g.fillStyle = c[1]; rr(g, -.26, -.72, .52, .2, .07); g.fill(); g.fillStyle = c[0]; rr(g, -.22, -.7, .44, .08, .03); g.fill(); g.fillStyle = '#2a1c10'; rr(g, -.24, -.07, .48, .08, .03); g.fill(); if (q.on) flame(g, 0, -.72, .36, t, q.x); else { g.fillStyle = '#5b5470'; el(g, 0, -.74, .13, .05); g.fill(); } } g.restore(); if (q.on) glow(g, q.x + .5, q.y, 2.6 + Math.sin(t * 9) * .1, '#ff9a3a', .5); });
+  // gates (hidden parts slide behind the bricks)
+  var solids = null; S.gates.forEach(function (q) { var c = LINK[q.c], v = q.re; if (v && q.ch < .05) { g.fillStyle = c[0]; g.fillRect(q.cx + .2, q.cy, .6, .07); return; } g.save(); if (!v) { g.beginPath(); for (var yy = Math.floor(q.cy); yy < q.cy + q.h; yy++) for (var xx = Math.floor(q.cx + .001); xx < q.cx + q.w - .001; xx++) g.rect(xx - .06, yy, 1.12, 1.01); g.clip(); }
+    if (!pic2(g, v ? 'gate' : 'lift', q)) { g.fillStyle = '#15112a'; if (v) { g.beginPath(); g.rect(q.cx, q.cy, 1, q.ch); g.clip(); g.translate(0, q.ch - q.h); g.fillRect(q.cx + .14, q.cy, .72, q.h); g.fillStyle = lg(g, q.cy, q.cy + q.h, '#8d86b8', '#565079'); g.fillRect(q.cx + .2, q.cy, .6, q.h - .07); g.fillStyle = c[1]; g.fillRect(q.cx + .42, q.cy, .16, q.h - .07); g.fillStyle = c[0]; g.fillRect(q.cx + .45, q.cy, .07, q.h - .07); for (var k = 0; k < q.h; k++) { g.fillStyle = '#3c3760'; g.fillRect(q.cx + .16, q.cy + k + .42, .68, .16); g.fillStyle = c[0]; el(g, q.cx + .28, q.cy + k + .5, .045, .045); g.fill(); el(g, q.cx + .72, q.cy + k + .5, .045, .045); g.fill(); } }
+      else { rr(g, q.cx + .03, q.cy, q.w - .06, q.h, .1); g.fill(); g.fillStyle = lg(g, q.cy, q.cy + q.h, '#9d96c8', '#565079'); rr(g, q.cx + .08, q.cy + .04, q.w - .16, q.h - .09, .07); g.fill(); g.fillStyle = c[0]; g.fillRect(q.cx + .14, q.cy + .04, q.w - .28, .07); g.fillStyle = c[1]; for (k = .4; k < q.w - .2; k += .5) { el(g, q.cx + k, q.cy + q.h * .62, .06, .06); g.fill(); } } }
+    g.restore(); if (!v) { a = q.on ? 1 : .35; glow(g, q.cx + q.w / 2, q.cy + .1, q.w * .7, c[0], .16 * a); } });
+  // buttons, levers
+  S.btn.forEach(function (q) { var c = linkOf(S, q.id), k = 'b' + q.id; V.lv[k] = (V.lv[k] || 0) + ((q.on ? 1 : 0) - (V.lv[k] || 0)) * Math.min(1, dt * 18); a = V.lv[k]; g.save(); g.translate(q.x + .5, q.y + 1); g.fillStyle = '#15112a'; rr(g, -.46, -.1, .92, .12, .04); g.fill(); g.fillStyle = c[1]; rr(g, -.35, -.24 + a * .15, .7, .2, .07); g.fill(); g.fillStyle = c[0]; rr(g, -.35, -.24 + a * .15, .7, .11, .05); g.fill(); g.fillStyle = c[2]; g.fillRect(-.26, -.225 + a * .15, .52, .03); g.restore(); glow(g, q.x + .5, q.y + .85, .9, c[0], .12 + a * .4); });
+  S.lev.forEach(function (q) { var c = linkOf(S, q.id), k = 'l' + q.id; if (V.lv[k] == null) V.lv[k] = q.on; V.lv[k] += (q.on - V.lv[k]) * Math.min(1, dt * 14); a = (V.lv[k] - .5) * 1.5; g.save(); g.translate(q.x + .5, q.y + 1); g.strokeStyle = '#15112a'; g.lineWidth = .17; g.beginPath(); g.moveTo(0, -.12); g.lineTo(Math.sin(a) * .72, -.12 - Math.cos(a) * .62); g.stroke(); g.strokeStyle = '#d9d4f2'; g.lineWidth = .08; g.stroke(); g.fillStyle = '#15112a'; el(g, Math.sin(a) * .74, -.12 - Math.cos(a) * .64, .16, .16); g.fill(); g.fillStyle = c[0]; el(g, Math.sin(a) * .74, -.12 - Math.cos(a) * .64, .115, .115); g.fill(); g.fillStyle = c[2]; el(g, Math.sin(a) * .74 - .03, -.15 - Math.cos(a) * .64, .04, .04); g.fill(); g.fillStyle = '#15112a'; rr(g, -.4, -.22, .8, .24, .1); g.fill(); g.fillStyle = c[1]; rr(g, -.34, -.17, .68, .15, .06); g.fill(); g.restore(); });
+  // gems
+  S.gems.forEach(function (q, n) { if (q.got) return; var yy = q.y + Math.sin(t * 2.4 + n * 1.3) * .07; glow(g, q.x, yy, .75, q.c ? '#3aa8ee' : '#ff6a2a', .38); g.save(); g.translate(q.x, yy); gem(g, q.c, t + n * .37); g.restore(); });
+  S.boxes.forEach(function (q) { g.save(); g.translate(q.x + (q.vis || 0), q.y - .48); crate(g); g.restore(); });
+  // heroes
+  V.tm += dt; if (V.tm > V.blink) { if (V.tm > V.blink + .13) { V.blink = V.tm + 1.5 + Math.random() * 3; } }
+  S.pl.forEach(function (p, n) { if (p.dead) return; var act = o.act == null || o.act === n, y = p.y + p.vis, sp = Math.min(1, Math.abs(p.vx) / 5); glow(g, p.x, y - .4, 1.5, n ? '#2f8fe0' : '#ff7a2a', .32);
+    g.fillStyle = 'rgba(0,0,0,.3)'; if (p.gr) { el(g, p.x, y, .3, .05); g.fill(); }
+    g.save(); g.translate(p.x, y); g.scale(p.face * (1 + p.sq) * 1.04, (1 - p.sq) * 1.04); hero(g, n, { t: t + n, run: p.gr ? sp : 0, air: !p.gr, cast: p.at > 0, blink: V.tm > V.blink, tilt: p.gr ? sp * .06 : p.vy < 0 ? -.12 : .08 }); g.restore();
+    if (o.act === n) { var ay = y - 1.42 - (n ? .16 : 0) + Math.sin(t * 5) * .06; g.fillStyle = '#15112a'; g.beginPath(); g.moveTo(p.x - .23, ay - .14); g.lineTo(p.x + .23, ay - .14); g.lineTo(p.x, ay + .19); g.closePath(); g.fill(); g.fillStyle = n ? '#7fd8ff' : '#ffb347'; g.beginPath(); g.moveTo(p.x - .15, ay - .09); g.lineTo(p.x + .15, ay - .09); g.lineTo(p.x, ay + .11); g.closePath(); g.fill(); } });
+  // ice walls, liquids
+  S.ice.forEach(function (q) { if (q.m >= .35) return; g.save(); g.translate(q.x + .5, q.y + .5); ice(g, q.m); g.restore(); });
+  S.pools.forEach(function (q) { liquid(g, q, t); if (q.k === 'L') glow(g, (q.x0 + q.x1) / 2, q.y + .3, (q.x1 - q.x0) * .75 + .6, '#ff6a1a', .32); });
+  // sparks
+  for (i = V.ps.length - 1; i >= 0; i--) { q = V.ps[i]; q.l -= q.d * dt; if (q.l <= 0) { V.ps.splice(i, 1); continue; } q.x += q.vx * dt; q.y += q.vy * dt; q.vy += q.g * dt; g.globalAlpha = Math.min(1, q.l * 1.6); g.fillStyle = q.c; el(g, q.x, q.y, q.r, q.r); g.fill(); } g.globalAlpha = 1;
+  for (i = V.rings.length - 1; i >= 0; i--) { q = V.rings[i]; q.l -= dt * 2.6; if (q.l <= 0) { V.rings.splice(i, 1); continue; } g.globalAlpha = q.l; g.strokeStyle = q.c; g.lineWidth = .1 * q.l + .02; el(g, q.x, q.y, q.r * (1 - q.l * q.l), q.r * (1 - q.l * q.l)); g.stroke(); } g.globalAlpha = 1;
+  g.restore();
+}
+function pic2(g, n, q) { var im = pics[n]; if (!im) return false; g.drawImage(im, q.cx, q.cy + q.ch - q.h, q.w, q.h); return true; }
+/* a single picture for menus */
+function icon(c, kind, css) { var z = Math.min(3, window.devicePixelRatio || 1); c.width = c.height = css * z; c.style.width = c.style.height = css + 'px'; var g = c.getContext('2d'), k = css * z; g.translate(k / 2, k * .9); g.scale(k * .78, k * .78); if (kind === 'zik' || kind === 'flake') hero(g, kind === 'zik' ? 0 : 1, { t: .4, run: 0 }); else { g.translate(0, -.5); g.scale(1.3, 1.3); if (kind === 'gem0' || kind === 'gem1') gem(g, kind === 'gem1' ? 1 : 0, .5); else if (kind === 'crate') { g.scale(.75, .75); crate(g); } else if (kind === 'ice') { g.scale(.75, .75); ice(g, 0); } } }
+root.DUR = { make: make, draw: draw, onEvents: onEvents, icon: icon, hero: hero, PAL: PAL };
+})(window);
+</script>
+<script>var LANG = {"he":{"dir":"rtl","name":"עברית","settings":"הגדרות","about":"אודות","theme":"עיצוב","level":"שלב {n}","pause":"הפסקה","resume":"המשך","restart":"מההתחלה","quit":"יציאה","win_title":"ניצחת!","next":"לשלב הבא","retry":"שוב","home":"בית","back_exit":"לחץ שוב כדי לצאת","back":"חזרה","s_name":"שם משתמש","s_name_ph":"שם או כינוי","s_lang":"שפה","s_theme":"עיצוב","s_sound":"צלילים","s_vib":"רטט","s_ctrl":"שליטה","s_tutorial":"מדריך פתיחה","s_backup":"גיבוי","s_export":"ייצוא גיבוי","s_import":"שחזור מגיבוי","s_reset":"מחק הכול","import_c":"השחזור יחליף את כל ההתקדמות הנוכחית. להמשיך?","import_ok":"הגיבוי שוחזר","import_bad":"הקובץ לא נראה כמו גיבוי של DuoNest","save_fail":"השמירה נכשלה — האחסון במכשיר מלא או חסום","exported":"קובץ הגיבוי נשמר","th_gold":"שחור-זהב","th_emerald":"אזמרגד","th_ocean":"אוקיינוס","th_ruby":"אודם","th_day":"יום","ab_version":"גרסה","ab_dev":"פותח על ידי","ab_platform":"פלטפורמה","ab_storage":"אחסון","ab_storage_v":"על המכשיר בלבד","ab_license":"רישיון","ab_store":"לחנות AppNest","ab_share":"שתף את המשחק","ab_feedback":"שלח משוב","ab_guide":"מדריך","ab_privacy":"מדיניות פרטיות","ab_disc":"משחק לבידור בלבד. אין פרסומות, אין מעקב, וכל ההתקדמות נשמרת רק בטלפון שלך.","ab_credits":"קרדיטים","r_title":"איך משחקים","s_music":"מוזיקה","new_record":"שיא חדש!","res_time":"זמן","skip":"דלג","nextb":"הבא","done":"יאללה!","yes":"כן","no":"לא","cancel":"ביטול","ok":"אישור","s_shake":"רעידות מסך","play":"שחק","continue_lv":"המשך לשלב {n}","reset_c1":"למחוק את כל ההתקדמות, הכוכבים וההגדרות?","reset_c2":"בטוח? אי אפשר לבטל את זה.","tagline":"אש וקרח פותרים יחד את חידות המגדל","map":"מפת המגדל","m_solo":"שחקן אחד","m_duo":"שני שחקנים","m_solo_d":"מחליפים בין הדמויות","m_duo_d":"על אותו מכשיר","zik":"זיק","flake":"פתית","locked_d":"סיים קודם את השלב הקודם","l1":"צעדים ראשונים","l2":"לחץ ואל תזוז","l3":"גשר של קרח","l4":"התיבה והמעלית","l5":"כלא הקרח","l6":"שתי דרכים","l7":"המעבורת והסירה","l8":"שתי תיבות","l9":"לפני שיפשיר","l10":"לב המגדל","h1":"זיק הולך על לבה ופתית הולכת על מים. הביאו את שניהם לדלתות","h2":"מישהו צריך לעמוד על הכפתור כדי שהשני יעבור","h3":"פתית מקפיאה מים לגשר, וזיק ממיס קירות קרח","h4":"דחפו את התיבה על הכפתור, והיא תלחץ עליו במקומכם","h5":"פתית כלואה בקרח. את הלפיד רק זיק יכול להדליק","h6":"כל אחד עולה בצד שלו, והידית שלו פותחת לשני","h7":"הכפתור מזיז את המעבורת. ולמעלה: תיבה צפה גם על לבה","h8":"שני הכפתורים יחד פותחים את השער. יש כאן בדיוק שתי תיבות","h9":"הקרח מחזיק 8 שניות. הקפיאו, פתחו את השער, ורוצו","h10":"כל כפתור פותח שער בצד של השני. עלו יחד, צעד אחרי צעד","d_lava":"לבה! רק זיק יכול לדרוך עליה","d_water":"מים מכבים את זיק","d_goo":"הבוץ הירוק מסוכן לשניהם","no_fire":"אין כאן מה להמיס או להדליק. התקרבו לקרח או ללפיד","no_ice":"אין כאן מים להקפיא. התקרבו לבריכה","now_other":"הגיע! עכשיו {n}","win_all":"כבשתם את המגדל!","st_fin":"שניהם הגיעו לדלתות","st_gems":"כל היהלומים","st_time":"סיום בזמן של עד","more_soon":"אלה עשרת השלבים הראשונים. עוד בדרך","show_me":"הראה לי פתרון","show_c":"לצפות בפתרון? השלב יתחיל אחר כך מההתחלה.","watching":"פתרון לדוגמה","watch_stop":"אני אנסה","ctrl_joy":"ג׳ויסטיק","ctrl_btn":"חצים","s_land":"לסובב לרוחב במשחק","s_flip":"שני שחקנים: פתית בצד שמאל","r1":"זיק, סלמנדרת האש. הולך על לבה, ומים מכבים אותו. אוסף יהלומים אדומים.","r2":"פתית, ארנבת השלג. הולכת על מים, ולבה ממיסה אותה. אוספת יהלומים כחולים.","r3":"נפלתם? חוזרים אחרי רגע למקום הבטוח האחרון. אין פסילות, רק הזמן ממשיך לרוץ.","r4":"הבוץ הירוק מסוכן לשניהם. קפצו מעליו.","r5":"הכוח של זיק: ממיס קירות קרח ומדליק לפידים שקרובים אליו.","r6":"הכוח של פתית: מקפיא בריכת מים ל-8 שניות, וזיק יכול לעבור עליה. כשהקרח מהבהב הוא עומד להפשיר.","r7":"כפתור פותח שער או מזיז מעלית כל עוד מישהו עומד עליו. הצבע מראה לאיזה שער הוא שייך.","r8":"ידית מתחלפת כשעוברים דרכה, ונשארת כך.","r9":"תיבות דוחפים בהליכה. תיבה יכולה ללחוץ על כפתור, ואפילו לצוף על לבה.","r10":"לבד: כפתור עם הפנים מחליף דמות, ואפשר גם להקיש על הדמות עצמה. בשניים: כל אחד מקבל צד של המסך, ודחיפת הג׳ויסטיק למעלה מקפיצה.","r11":"שלושה כוכבים: לסיים, לאסוף את כל היהלומים, ולעמוד בזמן.","r12":"נתקעתם? בתפריט ⏸ יש \"הראה לי פתרון\". במחשב: WASD או חצים, למטה מפעיל כוח, Q מחליף דמות, R מתחיל מחדש.","tut1t":"זיק ופתית","tut1b":"זיק עשוי מאש והולך על לבה. פתית עשויה משלג והולכת על מים. אף אחד מהם לא יכול לסיים שלב לבד.","tut2t":"כל אחד והצבע שלו","tut2b":"זיק אוסף את האדומים ופתית את הכחולים. כל היהלומים שווים כוכב.","tut3t":"לכל אחד יש כוח","tut3b":"🔥 זיק ממיס קרח ומדליק לפידים. ❄️ פתית מקפיאה מים לגשר, כדי שזיק יוכל לעבור.","tut4t":"פתחו את הדרך","tut4b":"כפתורים, ידיות ותיבות פותחים שערים ומזיזים מעליות. בדרך כלל אחד עוזר והשני עובר.","tut5t":"ביחד לדלתות","tut5b":"השלב מסתיים כששניהם עומדים בדלתות שלהם. אפשר לשחק לבד ולהחליף דמות, או בשניים על אותו מכשיר.","share_text":"{name} מזמין אותך לפתור יחד את המגדל ב-DuoNest:","share_anon":"בוא נפתור יחד את המגדל ב-DuoNest:","insp":"בהשראת משחקי הפלטפורמה השיתופיים של אש ומים. השם, הדמויות, השלבים והציורים מקוריים."},"en":{"dir":"ltr","name":"English","settings":"Settings","about":"About","theme":"Theme","level":"Level {n}","pause":"Paused","resume":"Resume","restart":"Restart","quit":"Quit","win_title":"You won!","next":"Next level","retry":"Again","home":"Home","back_exit":"Press back again to exit","back":"Back","s_name":"User name","s_name_ph":"Name or nickname","s_lang":"Language","s_theme":"Theme","s_sound":"Sounds","s_vib":"Vibration","s_ctrl":"Controls","s_tutorial":"Intro guide","s_backup":"Backup","s_export":"Export backup","s_import":"Restore backup","s_reset":"Delete everything","import_c":"Restoring replaces all current progress. Continue?","import_ok":"Backup restored","import_bad":"This file doesn’t look like a DuoNest backup","save_fail":"Saving failed — device storage is full or blocked","exported":"Backup file saved","th_gold":"Black & gold","th_emerald":"Emerald","th_ocean":"Ocean","th_ruby":"Ruby","th_day":"Day","ab_version":"Version","ab_dev":"Developer","ab_platform":"Platform","ab_storage":"Storage","ab_storage_v":"On this device only","ab_license":"License","ab_store":"AppNest store","ab_share":"Share the game","ab_feedback":"Send feedback","ab_guide":"Guide","ab_privacy":"Privacy policy","ab_disc":"For entertainment only. No ads, no tracking — all progress stays on your phone.","ab_credits":"Credits","r_title":"How to play","s_music":"Music","new_record":"New record!","res_time":"Time","skip":"Skip","nextb":"Next","done":"Let’s go!","yes":"Yes","no":"No","cancel":"Cancel","ok":"OK","s_shake":"Screen shake","play":"Play","continue_lv":"Continue to level {n}","reset_c1":"Delete all progress, stars and settings?","reset_c2":"Are you sure? This cannot be undone.","tagline":"Fire and ice solve the tower together","map":"Tower map","m_solo":"One player","m_duo":"Two players","m_solo_d":"Switch between the two","m_duo_d":"On the same device","zik":"Zik","flake":"Flake","locked_d":"Finish the previous level first","l1":"First steps","l2":"Hold it down","l3":"Bridge of ice","l4":"The crate and the lift","l5":"The ice prison","l6":"Two paths","l7":"The ferry and the boat","l8":"Two crates","l9":"Before it thaws","l10":"Heart of the tower","h1":"Zik can walk on lava, Flake on water. Bring both to their doors","h2":"One stands on the button so the other can pass","h3":"Flake freezes water into a bridge, Zik melts ice walls","h4":"Push the crate onto the button and it will hold it for you","h5":"Flake is locked in ice. Only Zik can light the torch","h6":"Each climbs one side, and each lever opens the way for the other","h7":"The button moves the ferry. Upstairs, a crate floats on lava too","h8":"Both buttons together open the gate, and there are exactly two crates","h9":"The ice lasts 8 seconds. Freeze, open the gate, and run","h10":"Every button opens a gate on the other side. Climb together, step by step","d_lava":"Lava! Only Zik can step on it","d_water":"Water puts Zik out","d_goo":"Green goo is dangerous for both","no_fire":"Nothing to melt or light here. Get close to ice or a torch","no_ice":"No water to freeze here. Get close to a pool","now_other":"Made it! Now {n}","win_all":"You conquered the tower!","st_fin":"Both reached their doors","st_gems":"All the gems","st_time":"Finish within","more_soon":"These are the first ten levels. More are on the way","show_me":"Show me a solution","show_c":"Watch a solution? The level then starts over.","watching":"Example solution","watch_stop":"Let me try","ctrl_joy":"Joystick","ctrl_btn":"Arrows","s_land":"Turn sideways while playing","s_flip":"Two players: Flake on the left","r1":"Zik, the fire salamander. Walks on lava, but water puts him out. Collects red gems.","r2":"Flake, the snow hare. Walks on water, but lava melts her. Collects blue gems.","r3":"Fell in? You come back a moment later at the last safe spot. No lives to lose, but the clock keeps running.","r4":"Green goo is dangerous for both. Jump over it.","r5":"Zik’s power melts ice walls and lights torches near him.","r6":"Flake’s power freezes a pool for 8 seconds so Zik can cross. When the ice blinks, it is about to thaw.","r7":"A button opens a gate or moves a lift only while something stands on it. The colour shows which one.","r8":"A lever flips when you walk through it, and stays that way.","r9":"Push crates by walking into them. A crate can hold a button, and even float on lava.","r10":"Alone: the face button switches hero, or just tap the hero. Together: each player gets a side of the screen, and pushing the joystick up jumps.","r11":"Three stars: finish, collect every gem, and beat the clock.","r12":"Stuck? The ⏸ menu has “Show me a solution”. On a computer: WASD or arrows, down for the power, Q to switch, R to restart.","tut1t":"Zik and Flake","tut1b":"Zik is made of fire and walks on lava. Flake is made of snow and walks on water. Neither can finish a level alone.","tut2t":"To each their colour","tut2b":"Zik takes the red gems, Flake the blue ones. Collecting them all earns a star.","tut3t":"Each has a power","tut3b":"🔥 Zik melts ice and lights torches. ❄️ Flake freezes water into a bridge so Zik can cross.","tut4t":"Open the way","tut4b":"Buttons, levers and crates open gates and move lifts. Usually one helps while the other passes.","tut5t":"To the doors, together","tut5b":"The level ends when both stand at their doors. Play alone and switch heroes, or together on one device.","share_text":"{name} invites you to solve the tower together in DuoNest:","share_anon":"Let’s solve the tower together in DuoNest:","insp":"Inspired by co-operative fire-and-water platform games. The name, characters, levels and drawings are original."},"ru":{"dir":"ltr","name":"Русский","settings":"Настройки","about":"Об игре","theme":"Тема","level":"Уровень {n}","pause":"Пауза","resume":"Продолжить","restart":"Заново","quit":"Выйти","win_title":"Победа!","next":"Следующий","retry":"Ещё раз","home":"Домой","back_exit":"Нажми ещё раз для выхода","back":"Назад","s_name":"Имя","s_name_ph":"Имя или ник","s_lang":"Язык","s_theme":"Тема","s_sound":"Звуки","s_vib":"Вибрация","s_ctrl":"Управление","s_tutorial":"Обучение","s_backup":"Резервная копия","s_export":"Экспорт","s_import":"Восстановить","s_reset":"Удалить всё","import_c":"Восстановление заменит текущий прогресс. Продолжить?","import_ok":"Копия восстановлена","import_bad":"Это не похоже на копию DuoNest","save_fail":"Не удалось сохранить — память заполнена или заблокирована","exported":"Файл сохранён","th_gold":"Чёрное золото","th_emerald":"Изумруд","th_ocean":"Океан","th_ruby":"Рубин","th_day":"День","ab_version":"Версия","ab_dev":"Разработчик","ab_platform":"Платформа","ab_storage":"Хранение","ab_storage_v":"Только на устройстве","ab_license":"Лицензия","ab_store":"Магазин AppNest","ab_share":"Поделиться","ab_feedback":"Отзыв","ab_guide":"Обучение","ab_privacy":"Конфиденциальность","ab_disc":"Только для развлечения. Без рекламы и слежки — прогресс хранится только в телефоне.","ab_credits":"Авторы","r_title":"Как играть","s_music":"Музыка","new_record":"Новый рекорд!","res_time":"Время","skip":"Пропустить","nextb":"Далее","done":"Поехали!","yes":"Да","no":"Нет","cancel":"Отмена","ok":"ОК","s_shake":"Тряска экрана","play":"Играть","continue_lv":"Продолжить: уровень {n}","reset_c1":"Удалить весь прогресс, звёзды и настройки?","reset_c2":"Точно? Это нельзя отменить.","tagline":"Огонь и лёд вместе разгадывают башню","map":"Карта башни","m_solo":"Один игрок","m_duo":"Два игрока","m_solo_d":"Переключайся между героями","m_duo_d":"На одном устройстве","zik":"Зик","flake":"Снежка","locked_d":"Сначала пройди предыдущий уровень","l1":"Первые шаги","l2":"Держи и не двигайся","l3":"Ледяной мост","l4":"Ящик и лифт","l5":"Ледяная темница","l6":"Два пути","l7":"Паром и лодка","l8":"Два ящика","l9":"Пока не растаяло","l10":"Сердце башни","h1":"Зик ходит по лаве, Снежка по воде. Приведи обоих к дверям","h2":"Один стоит на кнопке, чтобы другой прошёл","h3":"Снежка замораживает воду, а Зик топит ледяные стены","h4":"Задвинь ящик на кнопку, и он нажмёт её за вас","h5":"Снежка заперта во льду. Факел может зажечь только Зик","h6":"Каждый лезет по своей стороне и рычагом открывает путь другому","h7":"Кнопка двигает паром. А наверху ящик поплывёт и по лаве","h8":"Ворота открывают обе кнопки сразу, а ящиков ровно два","h9":"Лёд держится 8 секунд. Заморозь, открой ворота и беги","h10":"Каждая кнопка открывает ворота на другой стороне. Поднимайтесь вместе","d_lava":"Лава! По ней ходит только Зик","d_water":"Вода тушит Зика","d_goo":"Зелёная жижа опасна для обоих","no_fire":"Здесь нечего топить или зажигать. Подойди ко льду или факелу","no_ice":"Здесь нет воды. Подойди к бассейну","now_other":"Готово! Теперь {n}","win_all":"Башня покорена!","st_fin":"Оба дошли до дверей","st_gems":"Все самоцветы","st_time":"Время не больше","more_soon":"Это первые десять уровней. Скоро будут новые","show_me":"Показать решение","show_c":"Посмотреть решение? Потом уровень начнётся заново.","watching":"Пример решения","watch_stop":"Я попробую","ctrl_joy":"Джойстик","ctrl_btn":"Стрелки","s_land":"Поворачивать экран в игре","s_flip":"Два игрока: Снежка слева","r1":"Зик, огненная саламандра. Ходит по лаве, а вода его тушит. Собирает красные камни.","r2":"Снежка, снежная зайчиха. Ходит по воде, а лава её топит. Собирает синие камни.","r3":"Упал? Через миг вернёшься на последнее безопасное место. Жизней нет, но время идёт.","r4":"Зелёная жижа опасна для обоих. Перепрыгивай.","r5":"Сила Зика: топит ледяные стены и зажигает факелы рядом.","r6":"Сила Снежки: замораживает бассейн на 8 секунд, и Зик может пройти. Лёд мигает — скоро растает.","r7":"Кнопка открывает ворота или двигает лифт, пока на ней стоят. Цвет показывает, какие именно.","r8":"Рычаг переключается, когда проходишь мимо, и так и остаётся.","r9":"Ящики толкают на ходу. Ящик может держать кнопку и даже плавать по лаве.","r10":"Один: кнопка с лицом меняет героя, или просто коснись его. Вдвоём: у каждого своя сторона экрана, джойстик вверх — прыжок.","r11":"Три звезды: дойти, собрать все камни и уложиться во время.","r12":"Застрял? В меню ⏸ есть «Показать решение». На компьютере: WASD или стрелки, вниз — сила, Q — смена героя, R — заново.","tut1t":"Зик и Снежка","tut1b":"Зик из огня и ходит по лаве. Снежка из снега и ходит по воде. В одиночку уровень не пройти.","tut2t":"Каждому свой цвет","tut2b":"Зик берёт красные, Снежка — синие. За все дают звезду.","tut3t":"У каждого своя сила","tut3b":"🔥 Зик топит лёд и зажигает факелы. ❄️ Снежка замораживает воду, чтобы Зик прошёл.","tut4t":"Откройте путь","tut4b":"Кнопки, рычаги и ящики открывают ворота и двигают лифты. Обычно один помогает, а другой проходит.","tut5t":"Вместе к дверям","tut5b":"Уровень пройден, когда оба стоят у своих дверей. Играй один, меняя героя, или вдвоём на одном устройстве.","share_text":"{name} зовёт тебя вместе разгадать башню в DuoNest:","share_anon":"Давай вместе разгадаем башню в DuoNest:","insp":"Вдохновлено кооперативными платформерами про огонь и воду. Название, герои, уровни и рисунки оригинальные."},"es":{"dir":"ltr","name":"Español","settings":"Ajustes","about":"Acerca de","theme":"Tema","level":"Nivel {n}","pause":"Pausa","resume":"Seguir","restart":"Reiniciar","quit":"Salir","win_title":"¡Ganaste!","next":"Siguiente","retry":"Otra vez","home":"Inicio","back_exit":"Pulsa otra vez para salir","back":"Atrás","s_name":"Nombre","s_name_ph":"Nombre o apodo","s_lang":"Idioma","s_theme":"Tema","s_sound":"Sonidos","s_vib":"Vibración","s_ctrl":"Controles","s_tutorial":"Guía inicial","s_backup":"Copia de seguridad","s_export":"Exportar copia","s_import":"Restaurar copia","s_reset":"Borrar todo","import_c":"Restaurar reemplaza todo el progreso actual. ¿Continuar?","import_ok":"Copia restaurada","import_bad":"El archivo no parece una copia de DuoNest","save_fail":"No se pudo guardar: el almacenamiento está lleno o bloqueado","exported":"Archivo guardado","th_gold":"Negro y oro","th_emerald":"Esmeralda","th_ocean":"Océano","th_ruby":"Rubí","th_day":"Día","ab_version":"Versión","ab_dev":"Desarrollador","ab_platform":"Plataforma","ab_storage":"Almacenamiento","ab_storage_v":"Solo en el dispositivo","ab_license":"Licencia","ab_store":"Tienda AppNest","ab_share":"Compartir el juego","ab_feedback":"Enviar opinión","ab_guide":"Guía","ab_privacy":"Privacidad","ab_disc":"Solo entretenimiento. Sin anuncios ni rastreo: el progreso queda en tu teléfono.","ab_credits":"Créditos","r_title":"Cómo jugar","s_music":"Música","new_record":"¡Nuevo récord!","res_time":"Tiempo","skip":"Saltar","nextb":"Siguiente","done":"¡Vamos!","yes":"Sí","no":"No","cancel":"Cancelar","ok":"OK","s_shake":"Temblor de pantalla","play":"Jugar","continue_lv":"Continuar al nivel {n}","reset_c1":"¿Borrar todo el progreso, estrellas y ajustes?","reset_c2":"¿Seguro? No se puede deshacer.","tagline":"Fuego y hielo resuelven la torre juntos","map":"Mapa de la torre","m_solo":"Un jugador","m_duo":"Dos jugadores","m_solo_d":"Cambia entre los dos","m_duo_d":"En el mismo dispositivo","zik":"Zik","flake":"Copo","locked_d":"Termina antes el nivel anterior","l1":"Primeros pasos","l2":"Pisa y no te muevas","l3":"Puente de hielo","l4":"La caja y el elevador","l5":"La prisión de hielo","l6":"Dos caminos","l7":"El ferri y la barca","l8":"Dos cajas","l9":"Antes del deshielo","l10":"El corazón de la torre","h1":"Zik camina sobre lava y Copo sobre agua. Llévalos a sus puertas","h2":"Uno pisa el botón para que pase el otro","h3":"Copo congela el agua y Zik derrite los muros de hielo","h4":"Empuja la caja sobre el botón y lo pisará por vosotros","h5":"Copo está atrapada en hielo. Solo Zik enciende la antorcha","h6":"Cada uno sube por su lado y su palanca abre el paso al otro","h7":"El botón mueve el ferri. Arriba, la caja también flota en lava","h8":"Los dos botones juntos abren la puerta, y hay justo dos cajas","h9":"El hielo dura 8 segundos. Congela, abre la puerta y corre","h10":"Cada botón abre una puerta del otro lado. Subid juntos, paso a paso","d_lava":"¡Lava! Solo Zik puede pisarla","d_water":"El agua apaga a Zik","d_goo":"El lodo verde es peligroso para los dos","no_fire":"Aquí no hay nada que derretir ni encender. Acércate al hielo o a una antorcha","no_ice":"Aquí no hay agua que congelar. Acércate a una charca","now_other":"¡Llegó! Ahora {n}","win_all":"¡Habéis conquistado la torre!","st_fin":"Los dos llegaron a sus puertas","st_gems":"Todas las gemas","st_time":"Terminar en menos de","more_soon":"Estos son los diez primeros niveles. Vienen más","show_me":"Muéstrame una solución","show_c":"¿Ver una solución? Después el nivel empezará de nuevo.","watching":"Solución de ejemplo","watch_stop":"Lo intento yo","ctrl_joy":"Joystick","ctrl_btn":"Flechas","s_land":"Girar en horizontal al jugar","s_flip":"Dos jugadores: Copo a la izquierda","r1":"Zik, la salamandra de fuego. Camina sobre lava, pero el agua lo apaga. Recoge gemas rojas.","r2":"Copo, la liebre de nieve. Camina sobre agua, pero la lava la derrite. Recoge gemas azules.","r3":"¿Has caído? Vuelves enseguida al último lugar seguro. No hay vidas, pero el reloj sigue.","r4":"El lodo verde es peligroso para los dos. Saltadlo.","r5":"El poder de Zik derrite muros de hielo y enciende antorchas cercanas.","r6":"El poder de Copo congela una charca 8 segundos y Zik puede cruzar. Si el hielo parpadea, va a derretirse.","r7":"Un botón abre una puerta o mueve un elevador mientras algo lo pisa. El color indica cuál.","r8":"Una palanca cambia al pasar por ella y se queda así.","r9":"Las cajas se empujan andando. Una caja puede pisar un botón e incluso flotar en lava.","r10":"Solo: el botón con la cara cambia de héroe, o toca al héroe. En pareja: cada uno tiene un lado de la pantalla, y el joystick hacia arriba salta.","r11":"Tres estrellas: terminar, recoger todas las gemas y cumplir el tiempo.","r12":"¿Atascado? En el menú ⏸ está «Muéstrame una solución». En el ordenador: WASD o flechas, abajo para el poder, Q cambia, R reinicia.","tut1t":"Zik y Copo","tut1b":"Zik es de fuego y camina sobre lava. Copo es de nieve y camina sobre agua. Ninguno puede acabar un nivel solo.","tut2t":"Cada uno con su color","tut2b":"Zik recoge las rojas y Copo las azules. Todas juntas valen una estrella.","tut3t":"Cada uno tiene un poder","tut3b":"🔥 Zik derrite hielo y enciende antorchas. ❄️ Copo congela el agua para que Zik cruce.","tut4t":"Abrid el camino","tut4b":"Botones, palancas y cajas abren puertas y mueven elevadores. Uno suele ayudar mientras el otro pasa.","tut5t":"Juntos a las puertas","tut5b":"El nivel termina cuando los dos están en sus puertas. Juega solo cambiando de héroe, o en pareja en un dispositivo.","share_text":"{name} te invita a resolver la torre juntos en DuoNest:","share_anon":"Resolvamos juntos la torre en DuoNest:","insp":"Inspirado en los juegos cooperativos de plataformas de fuego y agua. El nombre, los personajes, los niveles y los dibujos son originales."},"ar":{"dir":"rtl","name":"العربية","settings":"الإعدادات","about":"حول","theme":"المظهر","level":"المرحلة {n}","pause":"إيقاف مؤقت","resume":"متابعة","restart":"من جديد","quit":"خروج","win_title":"فزت!","next":"المرحلة التالية","retry":"مرة أخرى","home":"الرئيسية","back_exit":"اضغط مرة أخرى للخروج","back":"رجوع","s_name":"اسم المستخدم","s_name_ph":"الاسم أو اللقب","s_lang":"اللغة","s_theme":"المظهر","s_sound":"الأصوات","s_vib":"الاهتزاز","s_ctrl":"التحكم","s_tutorial":"دليل البداية","s_backup":"نسخ احتياطي","s_export":"تصدير نسخة","s_import":"استعادة نسخة","s_reset":"حذف الكل","import_c":"الاستعادة ستستبدل كل التقدم الحالي. متابعة؟","import_ok":"تمت الاستعادة","import_bad":"الملف لا يبدو نسخة من DuoNest","save_fail":"فشل الحفظ — مساحة الجهاز ممتلئة أو محجوبة","exported":"تم حفظ الملف","th_gold":"أسود وذهبي","th_emerald":"زمرد","th_ocean":"محيط","th_ruby":"ياقوت","th_day":"نهار","ab_version":"الإصدار","ab_dev":"المطوّر","ab_platform":"المنصة","ab_storage":"التخزين","ab_storage_v":"على الجهاز فقط","ab_license":"الترخيص","ab_store":"متجر AppNest","ab_share":"شارك اللعبة","ab_feedback":"أرسل ملاحظات","ab_guide":"الدليل","ab_privacy":"سياسة الخصوصية","ab_disc":"للتسلية فقط. بلا إعلانات ولا تتبع — كل التقدم يبقى في هاتفك.","ab_credits":"الاعتمادات","r_title":"طريقة اللعب","s_music":"الموسيقى","new_record":"رقم قياسي جديد!","res_time":"الوقت","skip":"تخطَّ","nextb":"التالي","done":"هيا!","yes":"نعم","no":"لا","cancel":"إلغاء","ok":"موافق","s_shake":"اهتزاز الشاشة","play":"العب","continue_lv":"تابع إلى المرحلة {n}","reset_c1":"حذف كل التقدم والنجوم والإعدادات؟","reset_c2":"هل أنت متأكد؟ لا يمكن التراجع.","tagline":"النار والجليد يحلّان ألغاز البرج معًا","map":"خريطة البرج","m_solo":"لاعب واحد","m_duo":"لاعبان","m_solo_d":"بدّل بين الشخصيتين","m_duo_d":"على الجهاز نفسه","zik":"زيك","flake":"ندفة","locked_d":"أكمل المرحلة السابقة أولًا","l1":"الخطوات الأولى","l2":"اضغط ولا تتحرك","l3":"جسر من جليد","l4":"الصندوق والمصعد","l5":"سجن الجليد","l6":"طريقان","l7":"العبّارة والقارب","l8":"صندوقان","l9":"قبل أن يذوب","l10":"قلب البرج","h1":"زيك يمشي على الحمم وندفة على الماء. أوصلهما إلى البابين","h2":"يقف أحدهما على الزر ليعبر الآخر","h3":"ندفة تجمّد الماء جسرًا، وزيك يذيب جدران الجليد","h4":"ادفع الصندوق فوق الزر ليضغطه بدلًا منكما","h5":"ندفة محبوسة في الجليد. زيك وحده يشعل المشعل","h6":"يصعد كلٌّ من جهته، وذراعه تفتح الطريق للآخر","h7":"الزر يحرّك العبّارة. وفي الأعلى يطفو الصندوق على الحمم أيضًا","h8":"الزرّان معًا يفتحان البوابة، ولديكما صندوقان بالضبط","h9":"يدوم الجليد 8 ثوانٍ. جمّد، افتح البوابة، واركض","h10":"كل زر يفتح بوابة في الجهة الأخرى. اصعدا معًا خطوة بخطوة","d_lava":"حمم! زيك وحده يستطيع المشي عليها","d_water":"الماء يطفئ زيك","d_goo":"الوحل الأخضر خطر على الاثنين","no_fire":"لا شيء هنا للإذابة أو الإشعال. اقترب من جليد أو مشعل","no_ice":"لا ماء هنا للتجميد. اقترب من بركة","now_other":"وصل! الآن {n}","win_all":"لقد غزوتما البرج!","st_fin":"وصل الاثنان إلى البابين","st_gems":"كل الجواهر","st_time":"الإنهاء خلال","more_soon":"هذه أول عشر مراحل، والمزيد قادم","show_me":"أرني الحل","show_c":"هل تشاهد الحل؟ ستبدأ المرحلة بعدها من جديد.","watching":"حل نموذجي","watch_stop":"دعني أحاول","ctrl_joy":"عصا التحكم","ctrl_btn":"أسهم","s_land":"تدوير أفقي أثناء اللعب","s_flip":"لاعبان: ندفة على اليسار","r1":"زيك، سمندل النار. يمشي على الحمم والماء يطفئه. يجمع الجواهر الحمراء.","r2":"ندفة، أرنبة الثلج. تمشي على الماء والحمم تذيبها. تجمع الجواهر الزرقاء.","r3":"سقطت؟ تعود بعد لحظة إلى آخر مكان آمن. لا أرواح تخسرها، لكن الوقت يستمر.","r4":"الوحل الأخضر خطر على الاثنين. اقفزا فوقه.","r5":"قوة زيك: يذيب جدران الجليد ويشعل المشاعل القريبة منه.","r6":"قوة ندفة: تجمّد بركة 8 ثوانٍ فيعبر زيك. حين يومض الجليد فهو على وشك الذوبان.","r7":"الزر يفتح بوابة أو يحرّك مصعدًا ما دام أحد فوقه. واللون يدل على البوابة.","r8":"الذراع تنقلب عند المرور بها وتبقى كذلك.","r9":"تُدفع الصناديق بالمشي نحوها. يمكن للصندوق أن يضغط زرًا بل ويطفو على الحمم.","r10":"وحدك: زر الوجه يبدّل الشخصية، أو المسها مباشرة. معًا: لكل لاعب جانب من الشاشة، ودفع العصا للأعلى يقفز.","r11":"ثلاث نجوم: الإنهاء، وجمع كل الجواهر، والالتزام بالوقت.","r12":"عالق؟ في قائمة ⏸ يوجد «أرني الحل». على الحاسوب: WASD أو الأسهم، والأسفل للقوة، وQ للتبديل، وR للبدء من جديد.","tut1t":"زيك وندفة","tut1b":"زيك من نار ويمشي على الحمم. ندفة من ثلج وتمشي على الماء. لا يستطيع أيّ منهما إنهاء مرحلة وحده.","tut2t":"لكلٍّ لونه","tut2b":"زيك يجمع الحمراء وندفة الزرقاء. جمعها كلها يمنح نجمة.","tut3t":"لكلٍّ قوة","tut3b":"🔥 زيك يذيب الجليد ويشعل المشاعل. ❄️ ندفة تجمّد الماء ليعبر زيك.","tut4t":"افتحا الطريق","tut4b":"الأزرار والأذرع والصناديق تفتح البوابات وتحرّك المصاعد. عادةً يساعد أحدهما ويعبر الآخر.","tut5t":"معًا إلى البابين","tut5b":"تنتهي المرحلة حين يقف الاثنان عند بابيهما. العب وحدك مبدّلًا الشخصية، أو معًا على جهاز واحد.","share_text":"{name} يدعوك لحلّ البرج معًا في DuoNest:","share_anon":"لنحلّ البرج معًا في DuoNest:","insp":"مستوحاة من ألعاب المنصات التعاونية عن النار والماء. الاسم والشخصيات والمراحل والرسوم أصلية."}};
+</script>
+<script>/* DuoNest app shell (AppNest standard shell) */
+(function () {
+'use strict';
+var APP_VERSION = '0.1.0', E = window.DUE, R = window.DUR, KEY = 'duo_data';
+var $ = function (id) { return document.getElementById(id); };
+
+/* ───── storage shim ───── */
+var mem = {};
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] == null ? null : mem[k]; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { mem[k] = v; return false; } },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; }
+};
+function defData() {
+  return { v: 1, stars: {}, best: {}, last: 1, tut: false, mode: 'solo', stats: { games: 0, gems: 0, falls: 0 }, set: { lang: 'he', theme: 'gold', sound: true, music: true, vib: true, shake: true, ctrl: 'joy', land: true, flip: false, name: '' } };
+}
+var D = defData();
+try { var raw = store.get(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.v === 1) D = merge(defData(), p); } } catch (e) {}
+function merge(a, b) { for (var k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') a[k] = merge(a[k], b[k]); else a[k] = b[k]; } return a; }
+function save() { if (!store.set(KEY, JSON.stringify(D))) snack(T('save_fail')); }
+
+/* ───── i18n ───── */
+function T(k, vars) {
+  var L = LANG[D.set.lang] || LANG.he, s = L[k];
+  if (s == null) s = LANG.en[k];
+  if (s == null) s = k;
+  if (vars) for (var v in vars) s = s.split('{' + v + '}').join(vars[v]);
+  return s;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function pc(x) { return '<bdi>' + Math.round(x * 100) + '%</bdi>'; }
+function applyLang() {
+  var L = LANG[D.set.lang] || LANG.he;
+  document.documentElement.lang = D.set.lang; document.documentElement.dir = L.dir;
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T(el.getAttribute('data-t')); });
+  document.querySelectorAll('.ver').forEach(function (el) { el.textContent = APP_VERSION; });
+  refreshBackLabels();
+}
+var THEMES = ['gold', 'emerald', 'ocean', 'ruby', 'day'];
+function applyTheme() {
+  document.body.className = document.body.className.replace(/\bth-\w+/g, '').trim();
+  if (D.set.theme !== 'gold') document.body.classList.add('th-' + D.set.theme);
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#0b0b0d';
+}
+
+/* ───── snack ───── */
+var snT;
+function snack(msg, ms) { var s = $('snack'); s.textContent = msg; s.classList.add('on'); clearTimeout(snT); snT = setTimeout(function () { s.classList.remove('on'); }, ms || 2200); }
+
+/* ───── navigation + phone back button ───── */
+var nav = ['home'], modals = [];
+var hist = { guard: false, ignore: 0 }, exitArm = 0, exitT;
+function syncHistory() {
+  var need = !exitArm;
+  if (need && !hist.guard) { history.pushState({ g: 1 }, ''); hist.guard = true; }
+  else if (!need && hist.guard) { hist.guard = false; hist.ignore++; history.back(); }
+}
+window.addEventListener('popstate', function () {
+  if (hist.ignore > 0) { hist.ignore--; return; }
+  hist.guard = false; goBack(); syncHistory();
+});
+var SCREEN_NAMES = { home: 'home', levels: 'map', rules: 'r_title', settings: 'settings', about: 'about', game: 'home' };
+function cur() { return nav[nav.length - 1]; }
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  if (RENDER[id]) RENDER[id]();
+  refreshBackLabels();
+  if (id === 'home') demo.start(); else demo.stop();
+}
+function go(id) { if (cur() === id) return; nav.push(id); show(id); syncHistory(); }
+function refreshBackLabels() {
+  document.querySelectorAll('[data-back]').forEach(function (b) {
+    var sc = b.closest('.screen'), i = nav.lastIndexOf(sc.id), prev = i > 0 ? nav[i - 1] : 'home';
+    var arrow = (LANG[D.set.lang] || LANG.he).dir === 'rtl' ? '→ ' : '← ';
+    b.textContent = arrow + T(SCREEN_NAMES[prev] || 'home');
+  });
+}
+function goBack() {
+  if (modals.length) { var m = modals[modals.length - 1]; if (m.onBack) m.onBack(); else closeModal(); return; }
+  if (cur() === 'game') { G.pauseMenu(); return; }
+  if (nav.length > 1) { nav.pop(); show(cur()); return; }
+  // home → arm exit
+  exitArm = 1; snack(T('back_exit'), 2000); clearTimeout(exitT);
+  exitT = setTimeout(function () { exitArm = 0; syncHistory(); }, 2000);
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-back]'); if (b) { goBack(); return; }
+  var g = e.target.closest('[data-go]'); if (g) { sfx.click(); go(g.getAttribute('data-go')); }
+});
+
+/* ───── modals ───── */
+function modal(html, opts) {
+  opts = opts || {};
+  var ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = '<div class="md ' + (opts.cls || '') + '">' + html + '</div>';
+  var born = Date.now();
+  ov.addEventListener('click', function (e) {
+    if (Date.now() - born < 500) { e.stopPropagation(); e.preventDefault(); return; } // ghost-click guard
+    if (e.target === ov && opts.dismiss !== false) goBack();
+  }, true);
+  document.body.appendChild(ov);
+  var m = { el: ov, onBack: opts.onBack, onClose: opts.onClose };
+  modals.push(m);
+  return m;
+}
+function closeModal(m) {
+  m = m || modals[modals.length - 1]; if (!m) return;
+  var i = modals.indexOf(m); if (i >= 0) modals.splice(i, 1);
+  if (m.el.parentNode) m.el.parentNode.removeChild(m.el);
+  if (m.onClose) m.onClose();
+}
+function confirmBox(msg, cb) {
+  var m = modal('<p style="font-size:17px;line-height:1.5">' + esc(msg) + '</p><div class="btns"><button class="btn pri" id="cYes">' + T('yes') + '</button><button class="btn" id="cNo">' + T('cancel') + '</button></div>');
+  m.el.querySelector('#cYes').onclick = function () { closeModal(m); cb(); };
+  m.el.querySelector('#cNo').onclick = function () { closeModal(m); };
+}
+
+/* ───── sound ───── */
+var AC = null;
+function ac() { if (!D.set.sound) return null; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, d, type, v, f2, delay) {
+  var a = ac(); if (!a) return;
+  var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.15, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+}
+function noise(d, v, hp) {
+  var a = ac(); if (!a) return;
+  var len = Math.floor(a.sampleRate * d), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var s = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = hp || 1200;
+  s.buffer = buf; g.gain.value = v || 0.25; s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+}
+function vib(p) { if (D.set.vib && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
+/* ───── sound effects ───── */
+function buzz(f, d, v, f2, dl, ty) { tone(f, d, ty || 'triangle', v, f2, dl); }
+function run_(a, b, v, gap, ty) { a.forEach(function (s, i) { buzz(b * Math.pow(2, s / 12), .16, v, 0, i * gap, ty); }); }
+var sfx = {
+  click: function () { buzz(660, .05, .06); }, jump: function (p) { buzz(p ? 420 : 300, .14, .07, p ? 760 : 560, 0, 'sine'); }, land: function () { noise(.07, .08, 420); },
+  gem: function (p) { run_(p ? [0, 7, 12] : [0, 4, 7], p ? 988 : 784, .09, .05, p ? 'sine' : 'triangle'); }, btn: function (v) { buzz(v ? 240 : 180, .09, .14, v ? 180 : 230, 0, 'sine'); }, lever: function () { noise(.06, .2, 2600); buzz(170, .1, .16, 120, .03, 'square'); },
+  gate: function () { noise(.35, .12, 260); buzz(80, .35, .12, 110, 0, 'sawtooth'); }, melt: function () { noise(.5, .2, 3600); buzz(700, .4, .05, 220, 0, 'sine'); }, freeze: function () { run_([12, 7, 4, 0], 1320, .06, .045, 'sine'); noise(.2, .08, 6000); }, thaw: function () { noise(.35, .14, 1300); },
+  power0: function () { noise(.24, .16, 1500); buzz(360, .22, .08, 130, 0, 'sawtooth'); }, power1: function () { buzz(1500, .28, .05, 700, 0, 'sine'); noise(.16, .06, 5200); }, torch: function () { noise(.4, .2, 1200); run_([0, 5, 9], 523, .08, .07); },
+  boxland: function () { noise(.18, .3, 330); buzz(85, .16, .2, 45, 0, 'sine'); }, die: function () { noise(.35, .2, 900); run_([0, -3, -7], 440, .1, .11); }, back: function () { buzz(330, .2, .08, 660, 0, 'sine'); }, door: function () { run_([0, 7], 523, .08, .08, 'sine'); }, swap: function (p) { buzz(p ? 700 : 480, .08, .08, p ? 900 : 380); },
+  win: function () { run_([0, 4, 7, 12, 7, 12, 16, 19], 523, .1, .1); }, star: function () { buzz(1175, .2, .08, 1568, 0, 'sine'); }
+};
+
+/* ───── music: original tunes played by the phone (no files) ───── */
+var music = (function () {
+  var name = '', timer = 0, step = 0, next = 0, out = null, SC = [0, 2, 3, 5, 7, 9, 10], SONG = {
+    menu: { root: 50, bpm: 84, bass: [0, null, 4, null, 7, null, 4, null], prog: [0, 3, 5, 4], tune: [7, null, null, 9, 11, null, 9, null, 7, null, 4, null, null, null, null, null, 8, null, null, 7, 5, null, 7, null, 4, null, null, null, null, null, null, null] },
+    tower: { root: 45, bpm: 102, bass: [0, null, 7, 4, 0, null, 4, null], prog: [0, 0, 3, 4, 0, 5, 3, 4], tune: [7, null, null, 4, null, 5, 7, null, 9, null, 7, null, null, null, null, null, 5, null, null, 4, null, 2, 4, null, 0, null, null, null, 4, 5, null, null], beat: 1 },
+    deep: { root: 43, bpm: 96, bass: [0, null, 4, 7, null, 4, 0, null], prog: [0, 5, 3, 0, 0, 5, 4, 4], tune: [11, null, null, null, 9, null, 7, null, 8, null, null, 7, null, null, 4, null, 7, null, null, null, 5, null, 4, null, 2, null, 4, null, null, null, null, null], beat: 1 } };
+  function hz(r, d) { return 440 * Math.pow(2, (r + 12 * Math.floor(d / 7) + SC[((d % 7) + 7) % 7] - 69) / 12); }
+  function note(a, f, t, d, ty, v, cut) { var o = a.createOscillator(), g = a.createGain(), l = a.createBiquadFilter(); o.type = ty; o.frequency.value = f; l.type = 'lowpass'; l.frequency.setValueAtTime(cut, t); l.frequency.exponentialRampToValueAtTime(Math.max(200, cut * .35), t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + d + .03); }
+  function ctx() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return null; } if (!out) { out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination); } return AC; }
+  function tick() { var g = SONG[name], a = AC; if (!g || !a) return; if (next < a.currentTime - .3) next = a.currentTime + .05; var sp = 60 / g.bpm / 2;
+    while (next < a.currentTime + .25) { var ch = g.prog[Math.floor(step / 8) % g.prog.length], b = g.bass[step % 8], m = g.tune[step % g.tune.length], sec = Math.floor(step / g.tune.length) % 4;
+      if (b != null) note(a, hz(g.root, b + ch - (ch > 3 ? 7 : 0)), next, sp * 1.5, 'triangle', .17, 700);
+      if (m != null && sec !== 3) { note(a, hz(g.root + 12, m + (sec === 2 ? 2 : 0)), next, sp * 2.6, 'triangle', .085, 2400); note(a, hz(g.root + 24, m + (sec === 2 ? 2 : 0)), next + sp, sp * 1.6, 'sine', .02, 4000); }
+      if (step % 16 === 0) [0, 2, 4].forEach(function (k) { note(a, hz(g.root + 12, ch + k), next, sp * 14, 'sine', .022, 1500); });
+      if (g.beat) { if (step % 8 === 0) note(a, 60, next, .15, 'sine', .2, 400); if (step % 4 === 2) note(a, 2600, next, .05, 'triangle', .018, 6000); } step++; next += sp; } }
+  function go() { if (timer || !D.set.music || !name || document.hidden) return; var a = ctx(); if (!a) return; next = a.currentTime + .08; timer = setInterval(tick, 80); }
+  function stop() { clearInterval(timer); timer = 0; }
+  return { play: function (n) { if (n !== name) { name = n; step = 0; if (timer) next = AC.currentTime + .05; } go(); }, stop: stop, resume: go, duck: function (v) { if (out) out.gain.value = v ? .2 : .5; } };
+})();
+document.addEventListener('pointerdown', function first() { document.removeEventListener('pointerdown', first, true); music.resume(); }, true);
+document.addEventListener('visibilitychange', function () { if (document.hidden) { music.stop(); G.autoPause(); } else music.resume(); });
+
+/* ───── recorded solutions: the home screen and "show me" both play them on the real engine ───── */
+function player(n) { // "a12b5P": letter = who + direction + jump, number = steps, P/Q = power
+  var ops = [], re = /([a-l])(\d+)|([PQ])/g, m, s = window.DUO_SOL[n - 1] || ''; while ((m = re.exec(s))) ops.push(m[3] ? [m[3]] : [m[1].charCodeAt(0) - 97, +m[2]]);
+  var i = 0, left = 0, who = 0, d = 0, j = 0;
+  return { who: function () { return who; }, step: function (S) { while (!left && i < ops.length) { var o = ops[i++]; if (o[1] == null) { who = o[0] === 'P' ? 0 : 1; E.power(S, who); } else { who = o[0] > 5 ? 1 : 0; d = Math.floor(o[0] % 6 / 2) - 1; j = o[0] % 2; left = o[1]; } } if (left) left--; else d = j = 0; E.input(S, who, d, j); E.input(S, 1 - who, 0, 0); E.step(S); return left > 0 || i < ops.length; } };
+}
+var demo = (function () {
+  var S, P, V = R.make(), raf = 0, last = 0, acc = 0, n = 0, wait = 0, order = [5, 4, 7, 3, 10, 2, 9, 8, 6, 1];
+  function fresh() { var k = order[n++ % order.length]; if (!E.create || !window.DUO_LEVELS[k - 1]) k = 1; S = E.create(k); P = player(k); wait = 1.6; }
+  function loop(ts) { raf = requestAnimationFrame(loop); var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; if (modals.length) return; acc += dt; while (acc > E.DT) { acc -= E.DT; if (S.over || !P.step(S)) wait -= E.DT; } R.onEvents(V, S, S.ev); S.ev.length = 0; if (wait <= 0) fresh(); var w = innerWidth, h = innerHeight, por = h > w, lh = w * 13 / 23; V.box = por ? { x: 0, y: Math.max(56, h * .24 - lh / 2), w: w, h: lh } : { x: 0, y: 0, w: w, h: h }; V.calm = true; R.draw($('homeCv'), V, S, ts / 1000, dt, {}); }
+  return { start: function () { if (raf) return; if (!S) fresh(); last = performance.now(); raf = requestAnimationFrame(loop); music.play('menu'); }, stop: function () { cancelAnimationFrame(raf); raf = 0; } };
+})();
+
+/* ───── the game ───── */
+function clock(t) { var s = Math.floor(t); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+var G = (function () {
+  var S = null, V = null, raf = 0, last = 0, acc = 0, run = false, n = 1, act = 0, duo = false, ended = 0, tT = 0, hT = 0, show_ = null, slow = { d: 2.5, n: 0, t: 0 }, ins = [{ d: 0, j: 0 }, { d: 0, j: 0 }], held = {}, pads = [], sec = -1, fsMine = false;
+  function start(lv, watch) {
+    n = lv; if (!watch) { D.last = lv; D.stats.games++; save(); } duo = !watch && D.mode === 'duo'; act = 0; S = E.create(n); V = R.make(); V.maxD = slow.d; ended = 0; sec = -1; show_ = watch ? player(n) : null; held = {}; clearIn(); acc = 0;
+    document.body.classList.toggle('watching', !!watch); if (cur() !== 'game') go('game'); else show('game'); controls(); layout(); landscape(); hud(); music.duck(false); music.play(n > 5 ? 'deep' : 'tower');
+    var h = T('h' + n); $('hint').innerHTML = '<div><b style="color:var(--acc)">' + n + '. ' + esc(T('l' + n)) + '</b><br>' + esc(h) + '</div>'; $('hint').style.opacity = watch ? 0 : 1; $('hint').style.direction = document.documentElement.dir; clearTimeout(hT); hT = setTimeout(function () { $('hint').style.opacity = 0; }, 6000); run = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function clearIn() { ins[0].d = ins[0].j = ins[1].d = ins[1].j = 0; pads.forEach(function (p) { p.reset(); }); }
+  function toast(s, ms) { var e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { e.classList.remove('on'); }, ms || 1500); }
+  function hud() { var c = [0, 0], a = [0, 0]; S.gems.forEach(function (g) { a[g.c]++; c[g.c] += g.got; }); $('gGems').innerHTML = '<i class="g0">♦ ' + c[0] + '/' + a[0] + '</i><i class="g1">♦ ' + c[1] + '/' + a[1] + '</i>'; }
+  function tick() { var s = Math.floor(S.t); if (s === sec) return; sec = s; $('gTime').textContent = clock(S.t); $('gTime').className = S.t > S.L.par ? 'late' : ''; }
+  /* the level fills the middle; thumbs get the sides (or the bottom, when the phone stands) */
+  function layout() { if (!V) return; var r = $('stage').getBoundingClientRect(), w = r.width, h = r.height; if (!w) return; if (h > w) { var top = 58, lh = w * 13 / 23, bot = 300; V.box = { x: 0, y: top + Math.max(0, (h - top - bot - lh) / 2), w: w, h: Math.min(lh, h - top - 200) }; } else { var fine = matchMedia('(hover:hover) and (pointer:fine)').matches, s = show_ ? 0 : fine ? 60 : Math.min(118, Math.max(96, w * .13)); V.box = { x: s, y: 0, w: w - 2 * s, h: h }; } }
+  function landscape() { if (!D.set.land || show_ && document.fullscreenElement) return; try { var o = screen.orientation; if (!o || !o.lock || !matchMedia('(pointer:coarse)').matches) return; var full = function () { var e = document.documentElement; if (!e.requestFullscreen || document.fullscreenElement) return; e.requestFullscreen({ navigationUI: 'hide' }).then(function () { fsMine = true; return o.lock('landscape'); }).catch(function () {}); }; if (matchMedia('(display-mode: standalone)').matches) o.lock('landscape').catch(full); else full(); } catch (e) {} }
+  function unlock() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} if (document.fullscreenElement && fsMine) { fsMine = false; document.exitFullscreen().catch(function () {}); } fsMine = false; }
+  function events() {
+    var ch = false, jumped = false; S.ev.forEach(function (e) {
+      switch (e.k) { case 'gem': sfx.gem(e.p); vib(12); if (!show_) D.stats.gems++; ch = true; break; case 'jump': sfx.jump(e.p); break; case 'land': if (e.v > 7) sfx.land(); break; case 'btn': sfx.btn(e.v); vib(10); break; case 'lever': sfx.lever(); vib(15); break; case 'gate': sfx.gate(); break; case 'melt': if (!jumped) sfx.melt(); jumped = true; break; case 'freeze': sfx.freeze(); break; case 'thaw': sfx.thaw(); break; case 'power': sfx['power' + e.p](); vib(18); if (!e.hit && !show_) toast(T(e.p ? 'no_ice' : 'no_fire'), 1100); break; case 'torch': sfx.torch(); break; case 'boxland': sfx.boxland(); vib(30); break; case 'die': sfx.die(); vib([40, 30, 80]); if (!show_) { D.stats.falls++; if (S.falls < 4) toast(T('d_' + (e.v === 'M' ? 'goo' : e.v === 'L' ? 'lava' : 'water')), 1700); } break; case 'back': sfx.back(); break; case 'door': sfx.door(); if (!show_ && !duo && !(S.doors[0].on && S.doors[1].on) && !S.over) toast(T('now_other', { n: T(e.p ? 'zik' : 'flake') }), 1300); break; case 'win': sfx.win(); vib([20, 40, 20, 40, 60]); break; }
+    }); if (S.ev.length) R.onEvents(V, S, S.ev); S.ev.length = 0; if (ch) hud();
+  }
+  function loop(ts) {
+    raf = requestAnimationFrame(loop); var dt = Math.min(.06, (ts - last) / 1000 || 0); last = ts;
+    if (run) { if (slow.d > 1.3) { slow.n++; slow.t += dt; if (slow.n > 100) { if (slow.t / slow.n > .023) slow.d = slow.d > 2 ? 1.8 : 1.25; slow.n = slow.t = 0; } V.maxD = slow.d; } // weak phone: fewer pixels, same game
+      acc += dt; while (acc >= E.DT) { acc -= E.DT; if (show_) { if (!show_.step(S)) { if (!ended) ended = ts; } } else { if (duo) { E.input(S, 0, ins[0].d, ins[0].j); E.input(S, 1, ins[1].d, ins[1].j); } else { E.input(S, act, ins[act].d, ins[act].j); E.input(S, 1 - act, 0, 0); } E.step(S); } } events(); tick();
+      if (show_) { act = show_.who(); if (ended && ts - ended > 1500) { stopWatch(); return; } } else if (S.over && !ended) { ended = 1; setTimeout(finish, 900); }
+    } else dt = 0;
+    V.calm = !D.set.shake; R.draw($('cv'), V, S, ts / 1000, dt, { act: duo ? null : act });
+  }
+  function finish() {
+    if (cur() !== 'game' || !S.over) return; run = false; clearIn(); music.duck(true); var st = E.stars(S), got = E.gemsGot(S), old = D.best[n], rec = !old || S.t < old, last_ = n === window.DUO_LEVELS.length, h; D.stars[n] = Math.max(D.stars[n] || 0, st); if (rec) D.best[n] = Math.round(S.t * 100) / 100; if (!last_) D.last = n + 1; save();
+    var row = function (ok, t) { return '<div class="goal ' + (ok ? 'ok' : '') + '"><span>★</span>' + t + '</div>'; };
+    h = '<h3>' + T(last_ ? 'win_all' : 'win_title') + '</h3><div class="stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= st ? 'pop' : 'off') + '" style="animation-delay:' + i * .18 + 's">★</span>'; }).join('') + '</div>' + row(1, T('st_fin')) + row(got === S.gems.length, T('st_gems') + ' <bdi>' + got + '/' + S.gems.length + '</bdi>') + row(S.t <= S.L.par, T('st_time') + ' <bdi>' + clock(S.L.par) + '</bdi>') + '<div class="stat" style="margin-top:8px"><span>' + T('res_time') + (rec && old ? ' <b style="color:var(--acc)">' + T('new_record') + '</b>' : '') + '</span><b><bdi>' + clock(S.t) + '</bdi></b></div>' + (last_ ? '<p class="mut">' + T('more_soon') + '</p>' : '');
+    h += '<div class="btns">' + (last_ ? '' : '<button class="btn pri" id="eNext">▶ ' + T('next') + '</button>') + '<button class="btn ' + (last_ ? 'pri' : '') + '" id="eAgain">↻ ' + T('retry') + '</button><button class="btn" id="eHome">' + T('map') + '</button></div>';
+    for (var i = 1; i <= st; i++) setTimeout(sfx.star, i * 180); var m = modal(h, { dismiss: false, onBack: function () { closeModal(m); leave(); } }), q = function (i) { return m.el.querySelector(i); }; if (q('#eNext')) q('#eNext').onclick = function () { closeModal(m); start(n + 1); }; q('#eAgain').onclick = function () { closeModal(m); start(n); }; q('#eHome').onclick = function () { closeModal(m); leave(); };
+  }
+  function stopWatch() { document.body.classList.remove('watching'); start(n); }
+  function leave() { run = false; cancelAnimationFrame(raf); raf = 0; document.body.classList.remove('watching'); show_ = null; unlock(); music.duck(false); if (cur() === 'game') nav.pop(); if (cur() === 'home') nav.push('levels'); show(cur()); music.play('menu'); syncHistory(); }
+  function pauseMenu() {
+    if (show_) { stopWatch(); return; } if (!S || modals.length || S.over) return; run = false; clearIn(); music.duck(true);
+    var m = modal('<h3>⏸ ' + T('pause') + '</h3><p class="mut" style="margin:0">' + T('level', { n: n }) + ' · ' + T('l' + n) + '</p><p style="margin:8px 0 0;line-height:1.45">' + esc(T('h' + n)) + '</p><div class="btns"><button class="btn pri" id="pGo">▶ ' + T('resume') + '</button><button class="btn" id="pRe">↻ ' + T('restart') + '</button><button class="btn" id="pSo">💡 ' + T('show_me') + '</button><button class="btn" id="pMo">' + (duo ? '👤 ' + T('m_solo') : '👥 ' + T('m_duo')) + '</button><button class="btn" id="pMu">' + (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music') + '</button><button class="btn" id="pRu">❓ ' + T('r_title') + '</button><button class="btn bad" id="pQ">' + T('quit') + '</button></div>', { dismiss: false, onBack: function () { closeModal(m); leave(); } }), q = function (i) { return m.el.querySelector(i); };
+    q('#pGo').onclick = function () { closeModal(m); music.duck(false); run = true; last = performance.now(); landscape(); }; q('#pRe').onclick = function () { closeModal(m); start(n); }; q('#pQ').onclick = function () { closeModal(m); leave(); }; q('#pRu').onclick = rulesModal;
+    q('#pSo').onclick = function () { confirmBox(T('show_c'), function () { closeModal(m); start(n, true); }); }; q('#pMo').onclick = function () { D.mode = duo ? 'solo' : 'duo'; save(); duo = !duo; closeModal(m); controls(); layout(); music.duck(false); run = true; last = performance.now(); };
+    q('#pMu').onclick = function () { D.set.music = !D.set.music; save(); if (D.set.music) music.resume(); else music.stop(); this.textContent = (D.set.music ? '🎵' : '🔇') + ' ' + T('s_music'); };
+  }
+  function swap() { if (duo || !run || show_) return; ins[1 - act].d = ins[act].d; ins[1 - act].j = 0; ins[act].d = ins[act].j = 0; act = 1 - act; sfx.swap(act); vib(8); paintBtns(); }
+  function pw(i) { if (!run || show_ || S.over) return; E.power(S, i); }
+  /* ── on-screen controls ── */
+  function joystick(box, who, up) { var pid = null, k = box.querySelector('i');
+    function mv(e) { var r = box.getBoundingClientRect(), q = r.width / 2, dx = e.clientX - r.left - q, dy = e.clientY - r.top - q, l = Math.hypot(dx, dy) || 1, m = Math.min(l, q * .6), I = ins[who()]; k.style.transform = 'translate(' + dx / l * m + 'px,' + dy / l * m + 'px)'; I.d = Math.abs(dx) < q * .24 ? 0 : dx > 0 ? 1 : -1; if (up) I.j = dy < -q * .42 ? 1 : 0; }
+    function end(e) { if (e && e.pointerId !== pid) return; pid = null; k.style.transform = ''; var I = ins[who()]; I.d = 0; if (up) I.j = 0; }
+    box.addEventListener('pointerdown', function (e) { e.preventDefault(); if (pid !== null) return; pid = e.pointerId; try { box.setPointerCapture(pid); } catch (x) {} mv(e); }); box.addEventListener('pointermove', function (e) { if (e.pointerId === pid) mv(e); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { box.addEventListener(t, end); });
+    pads.push({ reset: function () { pid = null; k.style.transform = ''; } }); }
+  function arrows(box, who) { var pid = null, b = box.querySelectorAll('b');
+    function mv(e) { var r = box.getBoundingClientRect(), d = e.clientX < r.left + r.width / 2 ? -1 : 1; ins[who()].d = d; b[0].classList.toggle('dn', d < 0); b[1].classList.toggle('dn', d > 0); }
+    function end(e) { if (e && e.pointerId !== pid) return; pid = null; ins[who()].d = 0; b[0].classList.remove('dn'); b[1].classList.remove('dn'); }
+    box.addEventListener('pointerdown', function (e) { e.preventDefault(); if (pid !== null) return; pid = e.pointerId; try { box.setPointerCapture(pid); } catch (x) {} mv(e); }); box.addEventListener('pointermove', function (e) { if (e.pointerId === pid) mv(e); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { box.addEventListener(t, end); });
+    pads.push({ reset: function () { pid = null; b[0].classList.remove('dn'); b[1].classList.remove('dn'); } }); }
+  function hold(b, on, off) { b.addEventListener('pointerdown', function (e) { e.preventDefault(); b.classList.add('dn'); on(); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { b.addEventListener(t, function () { b.classList.remove('dn'); if (off) off(); }); }); }
+  var JOY = '<div class="joy2" role="application" aria-label="joystick"><u class="a">◀</u><u class="b">▶</u>', ARR = '<div class="arr"><b>◀</b><b>▶</b></div>';
+  function controls() {
+    pads = []; var L = $('cL'), Q = $('cR'), jy = D.set.ctrl !== 'btn', me = function () { return act; };
+    if (duo) { [L, Q].forEach(function (c, k) { var i = k ^ (D.set.flip ? 1 : 0), who = function () { return i; }; c.className = 'ctl c' + i; c.innerHTML = '<button class="cb pw" aria-label="power">' + (i ? '❄️' : '🔥') + '</button>' + (jy ? JOY + '<u class="c">▲</u><i></i></div>' : '<button class="cb jp" aria-label="jump">⬆</button>' + ARR); hold(c.querySelector('.pw'), function () { pw(i); }); if (jy) joystick(c.querySelector('.joy2'), who, true); else { arrows(c.querySelector('.arr'), who); hold(c.querySelector('.jp'), function () { ins[i].j = 1; }, function () { ins[i].j = 0; }); } }); return; }
+    L.innerHTML = jy ? JOY + '<i></i></div>' : ARR; Q.innerHTML = '<button class="cb sw2" aria-label="swap"><canvas></canvas></button><button class="cb pw" aria-label="power"></button><button class="cb jump" aria-label="jump">⬆</button>'; if (jy) joystick(L.querySelector('.joy2'), me, false); else arrows(L.querySelector('.arr'), me);
+    hold(Q.querySelector('.jump'), function () { ins[act].j = 1; }, function () { ins[act].j = 0; }); hold(Q.querySelector('.pw'), function () { pw(act); }); hold(Q.querySelector('.sw2'), swap); paintBtns();
+  }
+  function paintBtns() { if (duo) return; $('cL').className = $('cR').className = 'ctl c' + act; var p = $('cR').querySelector('.pw'), c = $('cR').querySelector('canvas'); p.textContent = act ? '❄️' : '🔥'; R.icon(c, act ? 'zik' : 'flake', 50); }
+  function setup() {
+    $('gPause').onclick = pauseMenu; $('gRe').onclick = function () { if (!S.over) { sfx.click(); start(n); } }; $('wStop').onclick = stopWatch; window.addEventListener('resize', layout);
+    $('stage').addEventListener('pointerdown', function (e) { if (e.target !== $('cv') || duo || !run || show_ || !V.T) return; var b = V.box, x = (e.clientX - b.x - b.w / 2) / V.T + E.W / 2, y = (e.clientY - $('stage').getBoundingClientRect().top - b.y - b.h / 2) / V.T + E.H / 2, o = S.pl[1 - act], me = S.pl[act], r = Math.hypot(o.x - x, o.y - .5 - y); if (r < 1.8 && r < Math.hypot(me.x - x, me.y - .5 - y)) swap(); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && fsMine) { fsMine = false; if (cur() === 'game' && run) pauseMenu(); } setTimeout(layout, 60); }); // the phone's back button leaves full screen first: treat it as pause
+    var LK = { KeyA: 'l', KeyD: 'r', KeyW: 'j', KeyS: 'p', KeyE: 'p' }, RK = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'j', ArrowDown: 'p', Enter: 'p' };
+    function key(e, dn) { if (cur() !== 'game' || modals.length || show_) return; var c = e.code, side = LK[c] ? 0 : RK[c] ? 1 : -1, a = LK[c] || RK[c]; if (c === 'Space') { a = 'j'; side = 0; } if (!a) { if (dn && !e.repeat) { if (c === 'KeyQ' || c === 'Tab' || c === 'ShiftLeft' || c === 'ShiftRight') { swap(); e.preventDefault(); } else if (c === 'KeyF') pw(act); else if (c === 'KeyR') start(n); else if (c === 'KeyP' || c === 'Escape') pauseMenu(); } return; } e.preventDefault(); if (e.repeat) return; var i = duo ? side ^ (D.set.flip ? 1 : 0) : act; if (a === 'p') { if (dn) pw(i); return; } held[c] = dn; var h = function (l) { for (var k in held) if (held[k] && (duo ? (side ? RK : LK)[k] === l : LK[k] === l || RK[k] === l || l === 'j' && k === 'Space')) return 1; return 0; }; ins[i].d = h('r') - h('l'); ins[i].j = h('j'); }
+    window.addEventListener('keydown', function (e) { key(e, true); }); window.addEventListener('keyup', function (e) { key(e, false); }); window.addEventListener('blur', function () { held = {}; clearIn(); });
+  }
+  return { start: start, pauseMenu: function () { if (S && S.over && !show_) { if (!modals.length) leave(); } else pauseMenu(); }, autoPause: function () { if (run && cur() === 'game' && S && !S.over && !show_) pauseMenu(); }, setup: setup, S: function () { return S; }, V: function () { return V; }, act: function () { return act; }, watching: function () { return !!show_; } };
+})();
+
+/* ───── screens ───── */
+function today() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+var NL = window.DUO_LEVELS.length;
+function totalStars() { var n = 0; for (var k in D.stars) n += D.stars[k]; return n; }
+function opened(n) { return n === 1 || D.stars[n - 1] > 0; }
+var RI = ['zik', 'flake', '🌋', '🟢', '🔥', '❄️', '🔘', '🕹️', 'crate', '👥', '⭐', '💡'];
+function rulesHTML() { return RI.map(function (k, i) { return '<div class="rr">' + (k.length > 3 ? '<canvas data-ic="' + k + '"></canvas>' : '<span>' + k + '</span>') + '<span>' + esc(T('r' + (i + 1))) + '</span></div>'; }).join(''); }
+function icons(el, s) { el.querySelectorAll('canvas[data-ic]').forEach(function (c) { R.icon(c, c.getAttribute('data-ic'), s || 44); }); }
+function rulesModal() { var m = modal('<h3>' + T('r_title') + '</h3><div class="rules" style="text-align:start">' + rulesHTML() + '</div><div class="btns"><button class="btn pri" id="rOk">' + T('ok') + '</button></div>'); icons(m.el); m.el.querySelector('#rOk').onclick = function () { closeModal(m); }; }
+var thumbs = {};
+function thumb(c, n) { var w = 340, h = Math.round(w * 13 / 23); c.width = w; c.height = h; if (!thumbs[n]) { var t = document.createElement('canvas'); t.style.cssText = 'position:fixed;left:-999px;top:0;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(t); var V = R.make(); V.maxD = 1; R.draw(t, V, E.create(n), 1, 0, {}); t.remove(); thumbs[n] = t; } c.getContext('2d').drawImage(thumbs[n], 0, 0, w, h); }
+var RENDER = {
+  home: function () { var nx = Math.min(D.last, NL); while (nx > 1 && !opened(nx)) nx--; var all = D.stars[NL] > 0; $('hPlayT').textContent = totalStars() ? T('continue_lv', { n: nx }) : T('play'); $('hPlaySub').textContent = T('l' + nx); $('hPlay').onclick = function () { sfx.click(); G.start(nx); }; $('hMapSub').innerHTML = '<bdi>★ ' + totalStars() + '/' + NL * 3 + '</bdi>'; document.querySelectorAll('#home [data-mode]').forEach(function (b) { b.classList.toggle('sel', b.getAttribute('data-mode') === D.mode); }); },
+  levels: function () {
+    $('lvStars').innerHTML = '<bdi>★ ' + totalStars() + '/' + NL * 3 + '</bdi>'; $('lvMode').innerHTML = ['solo', 'duo'].map(function (m) { return '<button class="chip ' + (D.mode === m ? 'on' : '') + '" data-mode="' + m + '">' + (m === 'solo' ? '👤 ' : '👥 ') + T('m_' + m) + '</button>'; }).join(''); var h = '';
+    for (var i = 1; i <= NL; i++) { var o = opened(i), s = D.stars[i] || 0; h += '<button class="lv ' + (o ? s ? 'done' : 'cur' : 'lock') + '" data-lv="' + i + '"><canvas></canvas><span class="lt2"><b>' + (o ? '' : '🔒 ') + i + '. ' + T('l' + i) + '</b><small><em>' + '★★★'.slice(0, s) + '<u>' + '★★★'.slice(s) + '</u></em><bdi>' + (D.best[i] ? '⏱ ' + clock(D.best[i]) : '') + '</bdi></small></span></button>'; }
+    $('lgrid').innerHTML = h; $('lgrid').querySelectorAll('canvas').forEach(function (c, i) { thumb(c, i + 1); }); var q = $('lgrid').querySelector('.cur'); if (q) q.scrollIntoView({ block: 'nearest' });
+  },
+  rules: function () { $('rulesBody').innerHTML = rulesHTML(); icons($('rulesBody')); }, settings: function () { renderSettings(); }, about: function () { renderAbout(); }
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'), n; if (b) { n = +b.getAttribute('data-lv'); if (!opened(n)) { snack(T('locked_d')); return; } sfx.click(); G.start(n); return; } b = e.target.closest('[data-mode]'); if (b) { D.mode = b.getAttribute('data-mode'); save(); sfx.click(); RENDER[cur()](); } });
+
+function renderSettings() {
+  var s = D.set, chip = function (a, v, on, t) { return '<button class="chip ' + (on ? 'on' : '') + '" data-' + a + '="' + v + '">' + t + '</button>'; }, tg = function (k, ic, t) { return '<div class="sw"><span>' + ic + ' ' + T(t) + '</span><button class="tg2 ' + (s[k] ? 'on' : '') + '" data-tog="' + k + '" aria-label="' + esc(T(t)) + '"></button></div>'; };
+  var h = '<div class="card"><div class="fld"><label>' + T('s_name') + '</label><input id="sName" maxlength="30" placeholder="' + esc(T('s_name_ph')) + '" value="' + esc(s.name || '') + '"></div>';
+  h += '<div class="fld"><label>' + T('s_lang') + '</label><div class="chips">' + ['he', 'en', 'ru', 'es', 'ar'].map(function (l) { return chip('lang', l, s.lang === l, LANG[l].name); }).join('') + '</div></div><div class="fld"><label>' + T('s_theme') + '</label><div class="chips">' + THEMES.map(function (l) { return chip('theme', l, s.theme === l, T('th_' + l)); }).join('') + '</div></div>';
+  h += '<div class="fld"><label>' + T('s_ctrl') + '</label><div class="chips">' + chip('ctrl', 'joy', s.ctrl === 'joy', '🕹️ ' + T('ctrl_joy')) + chip('ctrl', 'btn', s.ctrl === 'btn', '◀▶ ' + T('ctrl_btn')) + '</div></div>' + tg('land', '🔄', 's_land') + tg('flip', '↔️', 's_flip') + tg('sound', '🔊', 's_sound') + tg('music', '🎵', 's_music') + tg('vib', '📳', 's_vib') + tg('shake', '💥', 's_shake') + '</div>';
+  h += '<div class="card"><button class="btn" id="sTut">📖 ' + T('s_tutorial') + '</button></div><div class="card"><label style="font-weight:700;display:block;margin-bottom:8px">' + T('s_backup') + '</label><div style="display:grid;gap:9px"><button class="btn" id="sExp">⬇️ ' + T('s_export') + '</button><button class="btn" id="sImp">⬆️ ' + T('s_import') + '</button></div></div><div class="card"><button class="btn bad" id="sReset">🗑️ ' + T('s_reset') + '</button></div>';
+  $('setBody').innerHTML = h; $('sName').oninput = function () { D.set.name = this.value.trim(); save(); }; $('sTut').onclick = tutorial; $('sExp').onclick = exportBackup; $('sImp').onclick = function () { $('fileIn').click(); };
+  $('sReset').onclick = function () { confirmBox(T('reset_c1'), function () { confirmBox(T('reset_c2'), function () { store.del(KEY); D = defData(); D.tut = true; save(); applyLang(); applyTheme(); renderSettings(); }); }); };
+}
+document.addEventListener('click', function (e) {
+  var b, k; ['lang', 'theme', 'ctrl'].forEach(function (a) { b = e.target.closest('[data-' + a + ']'); if (!b || !b.classList.contains('chip')) return; D.set[a] = b.getAttribute('data-' + a); save(); applyLang(); applyTheme(); renderSettings(); });
+  b = e.target.closest('[data-tog]'); if (b) { k = b.getAttribute('data-tog'); D.set[k] = !D.set[k]; save(); b.classList.toggle('on', D.set[k]); if (k === 'sound' && D.set.sound) sfx.click(); if (k === 'vib') vib(30); if (k === 'music') { if (D.set.music) music.resume(); else music.stop(); } }
+});
+function exportBackup() {
+  var data = JSON.stringify({ app: 'duonest', version: APP_VERSION, user: D.set.name || '', date: new Date().toISOString(), data: D }, null, 1);
+  var blob = new Blob([data], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'duonest-backup-' + today() + '.json'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); snack(T('exported'));
+}
+$('fileIn').addEventListener('change', function () {
+  var f = this.files[0]; this.value = ''; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try { var j = JSON.parse(rd.result); if (j.app !== 'duonest' || !j.data || j.data.v !== 1) throw 0;
+      confirmBox(T('import_c'), function () { D = merge(defData(), j.data); save(); applyLang(); applyTheme(); renderSettings(); snack(T('import_ok')); });
+    } catch (e) { snack(T('import_bad')); }
+  };
+  rd.readAsText(f);
+});
+
+function renderAbout() {
+  var kv = function (a, b) { return '<div class="kv"><span>' + a + '</span><span>' + b + '</span></div>'; };
+  var h = '<div class="card" style="text-align:center"><img class="abicon" src="icon-192.png" alt=""><h2 style="margin:0">DuoNest</h2><div class="mut">v<bdi>' + APP_VERSION + '</bdi></div></div><div class="card">' + kv(T('ab_version'), '<bdi>' + APP_VERSION + '</bdi>') + kv(T('ab_dev'), 'Barak Aflalo') + kv(T('ab_platform'), 'PWA · HTML5') + kv(T('ab_storage'), T('ab_storage_v')) + kv(T('ab_license'), '© AppNest 2026') + '</div>';
+  h += '<div class="abtn" style="display:grid;gap:9px"><button class="btn" id="aStore">🏪 ' + T('ab_store') + '</button><button class="btn" id="aShare">📤 ' + T('ab_share') + '</button><button class="btn" id="aFb">✉️ ' + T('ab_feedback') + '</button><button class="btn" id="aGuide">📖 ' + T('ab_guide') + '</button><button class="btn" id="aPriv">🔒 ' + T('ab_privacy') + '</button></div>';
+  h += '<div class="card" style="margin-top:12px"><b>' + T('ab_credits') + '</b><div class="mut" dir="ltr" style="text-align:left;line-height:1.6;margin-top:6px;font-size:13px">Game design &amp; production: Barak Aflalo · AppNest<br>Characters, levels, drawings, sounds and music: made for DuoNest</div><p class="mut" style="line-height:1.5;margin-bottom:0">' + T('insp') + '</p></div><p class="mut" style="text-align:center;margin-top:16px;line-height:1.5">' + T('ab_disc') + '</p>';
+  $('abBody').innerHTML = h; $('aStore').onclick = function () { openUrl('https://appnest-store.pages.dev/'); };
+  $('aShare').onclick = function () { var txt = D.set.name ? T('share_text', { name: D.set.name }) : T('share_anon'), url = location.href.split('#')[0]; if (navigator.share) navigator.share({ title: 'DuoNest', text: txt, url: url }).catch(function () {}); else openUrl('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url)); };
+  $('aFb').onclick = function () { location.href = 'mailto:appnest55@gmail.com?subject=' + encodeURIComponent('DuoNest ' + APP_VERSION + (D.set.name ? ' · ' + D.set.name : '')); }; $('aGuide').onclick = tutorial; $('aPriv').onclick = function () { openUrl('privacy_policy.html'); };
+}
+function openUrl(u) { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+
+function tutorial() {
+  var i = 1, PICS = [['zik', 'flake'], ['gem0', 'gem1'], ['zik', 'ice'], ['crate', '🔘', '🕹️'], ['zik', '🚪', 'flake']], m = modal('', { cls: 'tut', dismiss: false, onClose: function () { D.tut = true; save(); } });
+  function draw() { m.el.querySelector('.md').innerHTML = '<div class="tcv">' + PICS[i - 1].map(function (k) { return k.length > 3 ? '<canvas data-ic="' + k + '"></canvas>' : '<span>' + k + '</span>'; }).join('') + '</div><h3>' + T('tut' + i + 't') + '</h3><p style="line-height:1.55;margin:0">' + T('tut' + i + 'b') + '</p><div class="dots">' + [1, 2, 3, 4, 5].map(function (k) { return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="btns"><button class="btn pri" id="tN">' + T(i < 5 ? 'nextb' : 'done') + '</button><button class="btn" id="tS">' + T(i > 1 ? 'back' : 'skip') + '</button></div>'; icons(m.el, 84); m.el.querySelector('#tN').onclick = function () { if (i < 5) { i++; draw(); } else closeModal(m); }; m.el.querySelector('#tS').onclick = function () { if (i > 1) { i--; draw(); } else closeModal(m); }; }
+  draw();
+}
+
+/* ───── boot ───── */
+$('hTheme').onclick = function () { D.set.theme = THEMES[(THEMES.indexOf(D.set.theme) + 1) % THEMES.length]; save(); applyTheme(); snack(T('th_' + D.set.theme), 1000); };
+$('hSet').onclick = function () { go('settings'); }; $('hAbout').onclick = function () { go('about'); };
+document.addEventListener('contextmenu', function (e) { if (cur() === 'game') e.preventDefault(); });
+G.setup(); applyLang(); applyTheme(); show('home'); syncHistory(); if (!D.tut) tutorial();
+window.__duo = { G: G, D: function () { return D; }, nav: function () { return nav.slice(); }, player: player };
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+})();
+</script>
+</body>
+</html>
