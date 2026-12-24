@@ -18,12 +18,16 @@ a{color:#d4af37}
 <body>
 <main>
 <h1>DuoNest — מדיניות פרטיות</h1>
-<small>AppNest · עודכן: דצמבר 2026 (גרסה 0.1)</small>
+<small>AppNest · עודכן: דצמבר 2026 (גרסה 0.6)</small>
 <div class="card">
 <h2>הכול נשאר בטלפון שלך</h2>
 <p>DuoNest הוא משחק שרץ כולו במכשיר. ההתקדמות (כוכבים ושיאי זמן), השם שהזנת וההגדרות נשמרים באחסון המקומי של הדפדפן בטלפון בלבד. שום מידע לא נשלח לשרת של AppNest או לאף גורם אחר.</p>
 <h2>מה לא קיים במשחק</h2>
-<p>אין חשבון משתמש, אין פרסומות, אין כלי מעקב או אנליטיקה, ואין גישה למצלמה, למיקרופון, למיקום או לאנשי הקשר.</p>
+<p>אין חשבון משתמש, אין פרסומות, אין כלי מעקב או אנליטיקה, ואין גישה למצלמה, למיקום או לאנשי הקשר. המיקרופון משמש רק לקול במשחק אונליין, כשאתה מבקש.</p>
+<h2>משחק אונליין עם חבר</h2>
+<p>כשפותחים חדר אונליין, שרת ציבורי של PeerJS רק "מכיר" בין שני הטלפונים לפי קוד החדר. מכאן הכול — תנועות המשחק, הקול וההודעות הקוליות — עובר ישירות בין הטלפונים, בלי שרת של AppNest באמצע ובלי שמירה. המיקרופון נפתח רק כשאתה לוחץ על "לחץ ודבר", "מיקרופון פתוח" או "הודעה קולית". השם שהזנת בהגדרות מוצג לחבר שלך בחדר.</p>
+<h2>כשאין חיבור ישיר</h2>
+<p>אם הרשת לא מאפשרת לטלפונים להתחבר ישירות, נתוני המשחק והודעות קוליות עוברים דרך שרת ביניים ציבורי (EMQX או HiveMQ), מוצפנים במפתח שנוצר מקוד החדר. אנחנו לא שומרים אותם.</p>
 <h2>רטט וצלילים</h2>
 <p>הצלילים נוצרים במכשיר. הרטט משתמש ביכולת הרטט של הטלפון בלבד, ואפשר לכבות את שניהם בהגדרות.</p>
 <h2>גיבוי ושליטה מלאה</h2>
@@ -38,7 +42,11 @@ a{color:#d4af37}
 <h2>Everything stays on your phone</h2>
 <p>DuoNest runs entirely on your device. Progress (stars and best times), the name you enter and your settings are stored only in the browser's local storage on your phone. No data is sent to AppNest or to anyone else.</p>
 <h2>What the game does not have</h2>
-<p>No user account, no ads, no tracking or analytics, and no access to camera, microphone, location or contacts.</p>
+<p>No user account, no ads, no tracking or analytics, and no access to camera, location or contacts. The microphone is used only for voice in online play, when you ask.</p>
+<h2>Online play with a friend</h2>
+<p>When you open an online room, a public PeerJS server only introduces the two phones by the room code. From then on everything — game moves, voice and voice messages — travels directly between the phones, with no AppNest server in between and nothing stored. The microphone opens only when you press "Push to talk", "Open mic" or "Voice message". The name you entered in Settings is shown to your friend in the room.</p>
+<h2>When there is no direct connection</h2>
+<p>If the network does not let the phones connect directly, game data and voice messages pass through a public relay server (EMQX or HiveMQ), encrypted with a key made from the room code. We do not store them.</p>
 <h2>Vibration and sound</h2>
 <p>Sounds are generated on the device. Vibration only uses the phone's vibration motor; both can be turned off in Settings.</p>
 <h2>Backup and full control</h2>
